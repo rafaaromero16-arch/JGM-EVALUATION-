@@ -1,0 +1,3584 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JGM Evaluation — Sistema Institucional de Evaluación Académica</title>
+  <style>
+    :root {
+      --navy-950: #081529;
+      --navy-900: #0f294a;
+      --navy-800: #163863;
+      --navy-700: #1e4b85;
+      --blue-600: #1d4ed8;
+      --blue-700: #1e40af;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-200: #bfdbfe;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --emerald-200: #a7f3d0;
+      --rose-600: #e11d48;
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 41, 74, 0.10);
+      --shadow-lg: 0 22px 48px rgba(8, 21, 41, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Encabezado Institucional */
+    .inst-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--blue-600);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(8, 21, 41, 0.24);
+    }
+
+    .inst-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inst-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .inst-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-600), var(--navy-700));
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+    }
+
+    .inst-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .inst-sub {
+      font-size: 0.78rem;
+      color: var(--slate-300);
+    }
+
+    .inst-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f1f5f9;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+
+    /* Alertas y notificaciones internas */
+    .alert-banner {
+      display: none;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-banner.show {
+      display: flex;
+    }
+
+    .alert-info {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      color: #1e40af;
+    }
+
+    .alert-success {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      color: #065f46;
+    }
+
+    .alert-error {
+      background: var(--rose-50);
+      border: 1px solid var(--rose-200);
+      color: #9f1239;
+    }
+
+    /* Tarjetas generales */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--slate-500);
+      margin-bottom: 18px;
+    }
+
+    /* Pantalla de acceso dual */
+    .landing-hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 8px auto 22px;
+    }
+
+    .landing-hero h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .landing-hero p {
+      color: var(--slate-600);
+      font-size: 0.94rem;
+    }
+
+    .role-selector-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 820px;
+      margin: 0 auto 22px;
+    }
+
+    .role-select-card {
+      background: #ffffff;
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .role-select-card:hover {
+      border-color: var(--blue-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .role-select-card.active {
+      border-color: var(--blue-600);
+      background: linear-gradient(180deg, #ffffff 0%, var(--blue-50) 100%);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .role-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--navy-900);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .role-select-card.active .role-icon-box {
+      background: var(--blue-600);
+    }
+
+    .auth-box {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .sub-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--slate-100);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 18px;
+    }
+
+    .sub-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Formularios */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Botones */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-700);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+      color: var(--slate-900);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+      color: #ffffff;
+    }
+
+    .btn-navy {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      filter: brightness(0.94);
+      color: #ffffff;
+    }
+
+    .btn-rose {
+      background: var(--rose-50);
+      border-color: var(--rose-200);
+      color: var(--rose-600);
+    }
+
+    .btn-rose:hover:not(:disabled) {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+      color: #ffffff;
+    }
+
+    .btn-active-pill {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+      color: var(--blue-700);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      min-height: 33px;
+    }
+
+    /* Badges de materia y tipo */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-navy {
+      background: var(--blue-50);
+      color: var(--navy-900);
+      border: 1px solid var(--blue-200);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .badge-slate {
+      background: var(--slate-100);
+      color: var(--slate-600);
+      border: 1px solid var(--slate-200);
+    }
+
+    .badge-amber {
+      background: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-200);
+    }
+
+    /* ==============================================================
+       VISTA DEL ESTUDIANTE (100% NEUTRA: SIN NOTAS, PORCENTAJES NI RELOJ)
+       ============================================================== */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .eval-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .eval-card:hover {
+      border-color: var(--blue-600);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .student-toolbar {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .student-progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .neutral-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .neutral-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-900), var(--blue-600));
+      transition: width 0.25s ease;
+    }
+
+    .student-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .student-map-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .student-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .s-map-btn {
+      height: 33px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .s-map-btn.selected-cell {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+      color: var(--blue-700);
+    }
+
+    .s-map-btn.current-cell {
+      outline: 2px solid var(--navy-900);
+      outline-offset: 1px;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--slate-100);
+      color: var(--navy-900);
+      border: 1px solid var(--slate-200);
+    }
+
+    .q-state-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-500);
+    }
+
+    .q-state-pill.marked {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-200);
+    }
+
+    .q-stem {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 14px;
+    }
+
+    .opt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Botones neutros de Selección Simple */
+    .s-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--slate-800);
+      font-size: 0.91rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.14s ease;
+    }
+
+    .s-opt-btn:hover {
+      background: #ffffff;
+      border-color: var(--blue-600);
+    }
+
+    .s-opt-btn.chosen {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 1px var(--blue-600);
+      color: var(--navy-950);
+      font-weight: 600;
+    }
+
+    .s-opt-letter {
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .s-opt-btn.chosen .s-opt-letter {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    /* Botones neutros de Verdadero o Falso */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tf-btn {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-800);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .tf-btn:hover {
+      background: #ffffff;
+      border-color: var(--blue-600);
+    }
+
+    .tf-btn.chosen {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+      color: var(--blue-700);
+      box-shadow: 0 0 0 1px var(--blue-600);
+    }
+
+    /* Campo de Completación */
+    .completion-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .completion-hint {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 6px;
+    }
+
+    /* ==============================================================
+       PANEL EXCLUSIVO DEL DOCENTE
+       ============================================================== */
+    .teacher-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .t-tab-btn {
+      appearance: none;
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-700);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .t-tab-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 4px;
+    }
+
+    .kpi-foot {
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 800;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-800);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: var(--slate-50);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--slate-300);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: center;
+      background: var(--slate-50);
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .preview-item {
+      padding: 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      margin-bottom: 10px;
+    }
+
+    /* Modal de Auditoría Detallada */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 21, 41, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 16px;
+    }
+
+    .audit-row {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .audit-row.ok {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200);
+      border-left: 4px solid var(--emerald-600);
+    }
+
+    .audit-row.err {
+      background: var(--rose-50);
+      border-color: var(--rose-200);
+      border-left: 4px solid var(--rose-600);
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 16px; }
+      .q-card { padding: 16px; }
+      .tf-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado institucional -->
+  <header class="inst-header">
+    <div class="inst-inner">
+      <div class="inst-brand">
+        <div class="inst-crest">JGM</div>
+        <div>
+          <div class="inst-title">JGM Evaluation</div>
+          <div class="inst-sub">Sistema Institucional de Evaluación Académica — Colegio José Gregorio Monagas</div>
+        </div>
+      </div>
+
+      <div class="inst-right">
+        <span class="role-pill" id="header-user-pill">Portal de Acceso</span>
+        <button type="button" class="btn btn-sm" id="btn-global-logout" style="display:none;">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner de notificaciones internas -->
+    <div class="alert-banner" id="toast-box">
+      <span id="toast-msg"></span>
+      <button type="button" class="btn btn-sm" id="toast-close">Cerrar</button>
+    </div>
+
+    <!-- ===================================================================
+         PANTALLA 1: PORTAL DE ACCESO (ESTUDIANTES VS. DOCENTES)
+         =================================================================== -->
+    <section id="screen-auth">
+      <div class="landing-hero">
+        <h1>Bienvenido a JGM Evaluation</h1>
+        <p>
+          Plataforma académica del <strong>Colegio José Gregorio Monagas</strong> para la gestión, aplicación y evaluación automatizada de todas las cátedras.
+        </p>
+      </div>
+
+      <div class="role-selector-cards">
+        <button type="button" class="role-select-card active" id="card-role-student">
+          <div class="role-icon-box">🎓</div>
+          <div>
+            <div style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:3px;">
+              Acceso Estudiantes
+            </div>
+            <div style="font-size:0.84rem; color:var(--slate-600);">
+              Ingresa o regístrate con tu correo <strong>@gmail.com</strong> y contraseña para presentar tus evaluaciones asignadas.
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="role-select-card" id="card-role-teacher">
+          <div class="role-icon-box">👨‍🏫</div>
+          <div>
+            <div style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:3px;">
+              Portal Docente
+            </div>
+            <div style="font-size:0.84rem; color:var(--slate-600);">
+              Regístrate con tu correo y especialidad (Biología, Química, Electrónica, etc.), crea evaluaciones y revisa calificaciones.
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Caja de formularios de Estudiante -->
+      <div id="auth-student-container" class="card auth-box">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn active" id="stab-login">Iniciar Sesión Estudiante</button>
+          <button type="button" class="sub-tab-btn" id="stab-register">Crear Cuenta Estudiante (Gmail)</button>
+        </div>
+
+        <!-- Login Estudiante -->
+        <div id="sform-login-wrap">
+          <h2 class="card-title">Ingreso de Estudiante</h2>
+          <p class="card-sub">Inicia sesión con tu correo electrónico Gmail y tu contraseña registrada.</p>
+
+          <form id="student-login-form">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="s-login-gmail">Correo Electrónico Gmail *</label>
+                <input type="email" id="s-login-gmail" class="input" required placeholder="estudiante@gmail.com" />
+              </div>
+              <div class="field">
+                <label class="label" for="s-login-pass">Contraseña *</label>
+                <input type="password" id="s-login-pass" class="input" required placeholder="Tu contraseña" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Ingresar como Estudiante →</button>
+          </form>
+        </div>
+
+        <!-- Registro Estudiante -->
+        <div id="sform-register-wrap" style="display:none;">
+          <h2 class="card-title">Registro Individual de Estudiante</h2>
+          <p class="card-sub">
+            Crea tu cuenta estudiantil utilizando obligatoriamente una dirección de correo <strong>@gmail.com</strong> para registrar tus participaciones.
+          </p>
+
+          <form id="student-register-form">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="s-reg-name">Nombre y Apellido *</label>
+                <input type="text" id="s-reg-name" class="input" required placeholder="Ej: Valentina Rodríguez" />
+              </div>
+              <div class="field">
+                <label class="label" for="s-reg-cedula">Cédula de Identidad *</label>
+                <input type="text" id="s-reg-cedula" class="input" required placeholder="Ej: V-32.456.789" />
+              </div>
+              <div class="field">
+                <label class="label" for="s-reg-grade">Año y Sección *</label>
+                <input type="text" id="s-reg-grade" class="input" required placeholder='Ej: 5to Año "A"' />
+              </div>
+              <div class="field">
+                <label class="label" for="s-reg-gmail">Correo Electrónico Gmail (@gmail.com) *</label>
+                <input type="email" id="s-reg-gmail" class="input" required placeholder="ejemplo@gmail.com" />
+              </div>
+              <div class="field">
+                <label class="label" for="s-reg-pass">Contraseña *</label>
+                <input type="password" id="s-reg-pass" class="input" required minlength="4" placeholder="Mínimo 4 caracteres" />
+              </div>
+              <div class="field">
+                <label class="label" for="s-reg-pass2">Confirmar Contraseña *</label>
+                <input type="password" id="s-reg-pass2" class="input" required minlength="4" placeholder="Repite tu contraseña" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Registrar Cuenta y Entrar →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Caja de formularios de Docente -->
+      <div id="auth-teacher-container" class="card auth-box" style="display:none;">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn active" id="ttab-auth-login">Iniciar Sesión Docente</button>
+          <button type="button" class="sub-tab-btn" id="ttab-auth-register">Registrar Nuevo Profesor</button>
+        </div>
+
+        <!-- Login Docente -->
+        <div id="tform-login-wrap">
+          <h2 class="card-title">Ingreso al Portal Docente</h2>
+          <p class="card-sub">Accede con tu correo electrónico y contraseña para administrar evaluaciones y resultados.</p>
+
+          <form id="teacher-login-form">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="t-login-email">Correo Electrónico *</label>
+                <input type="email" id="t-login-email" class="input" required placeholder="profesor@colegiojgm.edu.ve" />
+              </div>
+              <div class="field">
+                <label class="label" for="t-login-pass">Contraseña *</label>
+                <input type="password" id="t-login-pass" class="input" required placeholder="Contraseña docente" />
+              </div>
+            </div>
+            <div class="btn-row" style="justify-content:space-between;">
+              <button type="submit" class="btn btn-navy">Ingresar al Panel Docente →</button>
+              <button type="button" class="btn btn-sm" id="btn-demo-teacher">
+                ⚡ Demo rápida Profesor
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registro Docente -->
+        <div id="tform-register-wrap" style="display:none;">
+          <h2 class="card-title">Registro de Nuevo Docente</h2>
+          <p class="card-sub">
+            Registra tu perfil docente con tu correo electrónico y selecciona tu cátedra para quedar identificado como <strong>Profesor de [Asignatura]</strong>.
+          </p>
+
+          <form id="teacher-register-form">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="t-reg-name">Nombre Completo *</label>
+                <input type="text" id="t-reg-name" class="input" required placeholder="Ej: Prof. Carlos Méndez" />
+              </div>
+              <div class="field">
+                <label class="label" for="t-reg-email">Correo Electrónico *</label>
+                <input type="email" id="t-reg-email" class="input" required placeholder="carlos.mendez@correo.com" />
+              </div>
+              <div class="field">
+                <label class="label" for="t-reg-subject">Cátedra / Especialidad *</label>
+                <select id="t-reg-subject" class="select" required>
+                  <option value="Biología">Biología</option>
+                  <option value="Química">Química</option>
+                  <option value="Electrónica">Electrónica</option>
+                  <option value="Física">Física</option>
+                  <option value="Matemática">Matemática</option>
+                  <option value="Castellano y Literatura">Castellano y Literatura</option>
+                  <option value="Historia y Geografía">Historia y Geografía</option>
+                  <option value="Astronomía">Astronomía</option>
+                  <option value="Informática">Informática</option>
+                  <option value="Otra">Otra (Especificar)</option>
+                </select>
+              </div>
+              <div class="field" id="t-reg-other-wrap" style="display:none;">
+                <label class="label" for="t-reg-other-subject">Nombre de la Asignatura *</label>
+                <input type="text" id="t-reg-other-subject" class="input" placeholder="Ej: Educación Física / Inglés" />
+              </div>
+              <div class="field">
+                <label class="label" for="t-reg-pass">Contraseña *</label>
+                <input type="password" id="t-reg-pass" class="input" required minlength="4" placeholder="Mínimo 4 caracteres" />
+              </div>
+              <div class="field">
+                <label class="label" for="t-reg-pass2">Confirmar Contraseña *</label>
+                <input type="password" id="t-reg-pass2" class="input" required minlength="4" placeholder="Repite tu contraseña" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy">Registrar Docente e Ingresar →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 2: INTERFAZ DEL ESTUDIANTE (100% LIBRE DE NOTAS, PORCENTAJES Y RELOJ)
+         =================================================================== -->
+    <section id="screen-student" style="display:none;">
+      <!-- Vista 2A: Catálogo de Evaluaciones e Historial de Participación (sin notas) -->
+      <div id="student-lobby-view">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+            <div>
+              <h2 class="card-title">Evaluaciones Académicas Disponibles</h2>
+              <p class="card-sub" style="margin-bottom:0;" id="stu-welcome-sub">
+                Selecciona una evaluación activa para comenzar.
+              </p>
+            </div>
+            <div class="field" style="min-width:220px;">
+              <label class="label" for="stu-subject-filter">Filtrar por Materia</label>
+              <select id="stu-subject-filter" class="select">
+                <option value="all">Todas las materias</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="stu-evaluations-grid" class="eval-grid"></div>
+        </div>
+
+        <!-- Historial individual de participación (SOLO estado Entregado y fecha, sin notas ni tiempos) -->
+        <div class="card">
+          <h3 class="card-title" style="font-size:1.1rem;">Mi Historial de Participación</h3>
+          <p class="card-sub">
+            Registro individual vinculado a tu cuenta Gmail. Muestra tus evaluaciones entregadas.
+          </p>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Evaluación</th>
+                  <th>Materia</th>
+                  <th>Docente</th>
+                  <th>Fecha de Entrega</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="stu-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista 2B: Sala de Resolución de Evaluación (sin reloj, sin notas, sin porcentajes) -->
+      <div id="student-exam-view" style="display:none;">
+        <div class="student-toolbar">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <span class="badge badge-navy" id="active-eval-subject-badge">Materia</span>
+              <h2 style="font-size:1.15rem; font-weight:800; color:var(--navy-900); margin-top:4px;" id="active-eval-title">
+                Título de Evaluación
+              </h2>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-stu-back-lobby">
+              ← Volver a Evaluaciones
+            </button>
+          </div>
+
+          <div class="student-progress-head">
+            <span id="stu-exam-profile-line">Estudiante: —</span>
+            <span id="stu-exam-progress-text">Respondidas: 0 de 0</span>
+          </div>
+          <div class="neutral-progress-bar">
+            <div class="neutral-progress-fill" id="stu-exam-progress-fill"></div>
+          </div>
+
+          <div class="student-controls">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="btn-stu-order-orig">Orden Original</button>
+              <button type="button" class="btn btn-sm" id="btn-stu-order-rand">Orden Aleatorio</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="btn-stu-view-list">Vista Completa</button>
+              <button type="button" class="btn btn-sm" id="btn-stu-view-one">Una por Una</button>
+              <button type="button" class="btn btn-sm btn-emerald" id="btn-stu-finish-top">
+                Finalizar y Enviar Evaluación
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stu-questions-container"></div>
+
+        <!-- Comprobante limpio de entrega (sin calificación ni tiempo) -->
+        <div id="stu-receipt-box" class="card" style="display:none; text-align:center; padding:38px 24px;">
+          <div style="font-size:2.8rem; margin-bottom:10px;">✅</div>
+          <h2 class="card-title" style="font-size:1.4rem; margin-bottom:8px;">
+            ¡Evaluación entregada correctamente!
+          </h2>
+          <p style="max-width:560px; margin:0 auto 22px; color:var(--slate-600); font-size:0.95rem;" id="stu-receipt-msg">
+            Tus respuestas han quedado registradas bajo tu cuenta Gmail y enviadas al docente de la asignatura.
+          </p>
+          <div class="btn-row" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" id="btn-receipt-to-lobby">
+              Volver al Panel del Estudiante
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 3: PANEL EXCLUSIVO DEL DOCENTE
+         =================================================================== -->
+    <section id="screen-teacher" style="display:none;">
+      <div class="card" style="padding:16px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <span class="badge badge-navy" id="t-profile-specialty">Profesor de —</span>
+          <h2 style="font-size:1.15rem; font-weight:800; color:var(--navy-900); margin-top:4px;" id="t-profile-heading">
+            Docente
+          </h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="btn-sys-backup-json">💾 Respaldo Completo del Sistema</button>
+          <button type="button" class="btn btn-sm" id="btn-sys-restore-json">📂 Restaurar Sistema (JSON)</button>
+          <input type="file" id="sys-restore-input" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <nav class="teacher-nav">
+        <button type="button" class="t-tab-btn active" id="ttab-create">
+          ➕ Crear / Subir Evaluación
+        </button>
+        <button type="button" class="t-tab-btn" id="ttab-evals">
+          📋 Mis Evaluaciones (<span id="t-count-evals">0</span>)
+        </button>
+        <button type="button" class="t-tab-btn" id="ttab-results">
+          📊 Base de Datos y Resultados (<span id="t-count-subs">0</span>)
+        </button>
+        <button type="button" class="t-tab-btn" id="ttab-users">
+          👥 Directorio de Usuarios
+        </button>
+      </nav>
+
+      <!-- PESTAÑA 1: CREAR / SUBIR EVALUACIÓN MULTIMODAL -->
+      <div id="tpanel-create" class="card">
+        <h2 class="card-title">Generador Inteligente de Evaluaciones por Materia</h2>
+        <p class="card-sub">
+          Sube el archivo de tu clase (.txt, .md, .csv, .json, .pdf) o pega el contenido. El sistema estructurará automáticamente la evaluación en el formato que indiques.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="gen-title">Título de la Evaluación *</label>
+            <input type="text" id="gen-title" class="input" placeholder="Ej: Evaluación II Lapso — La Célula y Genética" />
+          </div>
+          <div class="field">
+            <label class="label" for="gen-subject">Materia / Cátedra *</label>
+            <select id="gen-subject" class="select">
+              <option value="Biología">Biología</option>
+              <option value="Química">Química</option>
+              <option value="Electrónica">Electrónica</option>
+              <option value="Física">Física</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Castellano y Literatura">Castellano y Literatura</option>
+              <option value="Historia y Geografía">Historia y Geografía</option>
+              <option value="Astronomía">Astronomía</option>
+              <option value="Informática">Informática</option>
+              <option value="Otra">Otra</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="gen-format">Formato de Evaluación Indicado *</label>
+            <select id="gen-format" class="select">
+              <option value="multiple">Selección Simple (4 opciones A, B, C, D)</option>
+              <option value="true_false">Verdadero o Falso</option>
+              <option value="completion">Completación (Respuesta escrita clave)</option>
+              <option value="mixed">Mixto (Combina Selección Simple, V/F y Completación)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--slate-600); display:block; margin-bottom:6px;">
+            Plantillas rápidas de clase para probar con 1 clic:
+          </span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-sample-bio">🧬 Ejemplo Biología</button>
+            <button type="button" class="btn btn-sm" id="btn-sample-chem">⚗️ Ejemplo Química</button>
+            <button type="button" class="btn btn-sm" id="btn-sample-elec">🔌 Ejemplo Electrónica</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="gen-dropzone">
+          <input type="file" id="gen-file-input" accept=".txt,.md,.csv,.json,.pdf,text/plain,application/json,application/pdf" style="display:none;" />
+          <p style="font-weight:800; color:var(--navy-900); margin-bottom:4px;">
+            Haz clic para subir el archivo de la clase o arrástralo aquí
+          </p>
+          <p style="font-size:0.82rem; color:var(--slate-500);">
+            Soporta <strong>.TXT, .MD, .CSV, .JSON y .PDF</strong>. Acepta preguntas numeradas (<code>1. ¿Pregunta? Respuesta</code>) o conceptos con dos puntos (<code>Concepto: definición</code>).
+          </p>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label class="label" for="gen-raw-text">Contenido de la clase o guía (puedes editarlo antes de estructurar)</label>
+          <textarea id="gen-raw-text" class="textarea" placeholder="Ejemplo formato 1:
+1. ¿Qué orgánulo celular produce ATP mediante la respiración celular? La mitocondria.
+2. ¿Cuál es la molécula portadora de la información genética? El ADN.
+
+Ejemplo formato 2 (Apuntes de clase):
+La Ley de Ohm: Establece que la corriente eléctrica es directamente proporcional al voltaje e inversamente proporcional a la resistencia.
+El Resistor: Componente electrónico pasivo diseñado para limitar el flujo de corriente eléctrica."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-gen-structure">
+            ⚙️ Estructurar Vista Previa de Evaluación
+          </button>
+          <button type="button" class="btn" id="btn-gen-clear">Limpiar Campos</button>
+        </div>
+
+        <!-- Vista previa editable antes de publicar -->
+        <div id="gen-preview-section" style="display:none; margin-top:24px; padding-top:20px; border-top:2px solid var(--slate-200);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+            <div>
+              <h3 class="card-title" style="font-size:1.1rem;">
+                Vista Previa Estructurada (<span id="gen-preview-count">0</span> reactivos)
+              </h3>
+              <p style="font-size:0.83rem; color:var(--slate-500);">
+                Revisa los enunciados y respuestas clave generadas. Puedes editar cualquier texto antes de publicarla para los estudiantes.
+              </p>
+            </div>
+            <button type="button" class="btn btn-emerald" id="btn-gen-publish">
+              🚀 Publicar Evaluación para Estudiantes
+            </button>
+          </div>
+          <div id="gen-preview-list"></div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: MIS EVALUACIONES -->
+      <div id="tpanel-evals" class="card" style="display:none;">
+        <h2 class="card-title">Banco de Evaluaciones Institucionales</h2>
+        <p class="card-sub">
+          Activa o desactiva evaluaciones para los estudiantes, consulta sus claves de respuesta o elimina evaluaciones antiguas.
+        </p>
+        <div id="t-evals-list"></div>
+      </div>
+
+      <!-- PESTAÑA 3: BASE DE DATOS DE ESTUDIANTES Y RESULTADOS -->
+      <div id="tpanel-results" class="card" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+          <div>
+            <h2 class="card-title">Base de Datos de Resultados Evaluativos</h2>
+            <p class="card-sub" style="margin-bottom:0;">
+              Calificaciones sobre 20 puntos, porcentajes evaluativos, tiempos empleados y auditoría detallada por estudiante.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-emerald" id="btn-export-csv">
+              📊 Exportar Excel (.CSV)
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-export-subs-json">
+              📥 Exportar JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Entregas Registradas</div>
+            <div class="kpi-val" id="kpi-total-subs">0</div>
+            <div class="kpi-foot">Evaluaciones completadas</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Promedio General</div>
+            <div class="kpi-val" id="kpi-avg-score">0.00 / 20</div>
+            <div class="kpi-foot" id="kpi-avg-pct">0% de rendimiento medio</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Tasa de Aprobación</div>
+            <div class="kpi-val" id="kpi-pass-rate">0%</div>
+            <div class="kpi-foot">Nota aprobatoria ≥ 10 / 20 pts</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Tiempo Promedio</div>
+            <div class="kpi-val" id="kpi-avg-time">00:00</div>
+            <div class="kpi-foot">Duración cronometrada media</div>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label class="label" for="res-search">Buscar Estudiante (Nombre, Gmail, Cédula o Sección)</label>
+            <input type="text" id="res-search" class="input" placeholder="Ej: @gmail.com, V-32..., 5to A" />
+          </div>
+          <div class="field">
+            <label class="label" for="res-filter-subject">Filtrar por Materia</label>
+            <select id="res-filter-subject" class="select">
+              <option value="all">Todas las materias</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="res-filter-eval">Filtrar por Evaluación</label>
+            <select id="res-filter-eval" class="select">
+              <option value="all">Todas las evaluaciones</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th>Gmail</th>
+                <th>Cédula</th>
+                <th>Año/Sección</th>
+                <th>Evaluación / Materia</th>
+                <th>Nota (/20)</th>
+                <th>Porcentaje</th>
+                <th>Tiempo</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="t-results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: DIRECTORIO DE USUARIOS -->
+      <div id="tpanel-users" class="card" style="display:none;">
+        <h2 class="card-title">Directorio Institucional de Usuarios Registrados</h2>
+        <p class="card-sub">
+          Listado de docentes registrados por cátedra y estudiantes registrados con cuenta Gmail.
+        </p>
+
+        <h3 style="font-size:1rem; font-weight:800; color:var(--navy-900); margin-bottom:8px;">
+          Docentes Registrados (<span id="dir-teachers-count">0</span>)
+        </h3>
+        <div class="table-container" style="margin-bottom:22px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre del Docente</th>
+                <th>Especialidad / Cargo</th>
+                <th>Correo Electrónico</th>
+                <th>Fecha de Registro</th>
+              </tr>
+            </thead>
+            <tbody id="dir-teachers-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:800; color:var(--navy-900); margin-bottom:8px;">
+          Estudiantes Registrados (<span id="dir-students-count">0</span>)
+        </h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre y Apellido</th>
+                <th>Cédula</th>
+                <th>Año y Sección</th>
+                <th>Correo Gmail</th>
+                <th>Fecha de Registro</th>
+              </tr>
+            </thead>
+            <tbody id="dir-students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE AUDITORÍA DETALLADA (SOLO DOCENTE) -->
+  <div class="modal-overlay" id="audit-modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <h2 class="card-title" id="audit-modal-title">Auditoría de Evaluación</h2>
+          <p style="font-size:0.83rem; color:var(--slate-600);" id="audit-modal-sub"></p>
+        </div>
+        <button type="button" class="btn btn-sm btn-rose" id="btn-close-audit">Cerrar ✕</button>
+      </div>
+      <div class="kpi-grid" id="audit-modal-kpis"></div>
+      <div id="audit-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. CLAVES DE PERSISTENCIA EN LOCALSTORAGE
+         ===================================================================== */
+      var STORAGE_KEYS = {
+        TEACHERS: "jgm_teachers",
+        STUDENTS: "jgm_students",
+        EVALUATIONS: "jgm_evaluations",
+        SUBMISSIONS: "jgm_submissions",
+        SESSION: "jgm_active_session"
+      };
+
+      /* =====================================================================
+         2. LAS 62 PREGUNTAS OFICIALES DE ASTRONOMÍA PRECARGADAS
+         ===================================================================== */
+      var ASTRONOMY_62_QUESTIONS = [
+        { id: 1, type: "multiple", prompt: "¿Cuál es el planeta del sistema solar con el día más corto (rotación más rápida sobre su eje)?", correctAnswer: "Júpiter: rota en unas 9 h 56 min.", options: ["Júpiter: rota en unas 9 h 56 min.", "Mercurio: rota en unas 58,6 días terrestres.", "Marte: rota en unas 10 h 15 min.", "Neptuno: rota en unas 6 h 40 min."] },
+        { id: 2, type: "multiple", prompt: "¿Qué astrónomo formuló las tres leyes que rigen el movimiento de los planetas alrededor del sol?", correctAnswer: "Johannes Kepler.", options: ["Johannes Kepler.", "Galileo Galilei.", "Nicolás Copérnico.", "Edwin Hubble."] },
+        { id: 3, type: "multiple", prompt: "¿Cuál es el satélite natural más grande de todo el sistema solar?", correctAnswer: "Ganímedes, luna de Júpiter (unos 5.268 km de diámetro).", options: ["Ganímedes, luna de Júpiter (unos 5.268 km de diámetro).", "Titán, luna de Saturno (unos 5.150 km de diámetro).", "La Luna terrestre (unos 3.474 km de diámetro).", "Calisto, luna de Júpiter (unos 4.821 km de diámetro)."] },
+        { id: 4, type: "multiple", prompt: "¿Qué fenómeno ocurre cuando la Tierra se interpone exactamente entre el sol y la Luna?", correctAnswer: "Un eclipse lunar.", options: ["Un eclipse lunar.", "Un eclipse solar total.", "Un tránsito planetario.", "Una conjunción inferior."] },
+        { id: 5, type: "multiple", prompt: "¿Cuál es el planeta rocoso más pequeño del sistema solar?", correctAnswer: "Mercurio.", options: ["Mercurio.", "Marte.", "Venus.", "Plutón."] },
+        { id: 6, type: "multiple", prompt: "¿Qué región del sistema solar, situada más allá de la órbita de Neptuno, alberga numerosos cuerpos helados y planetas enanos como Plutón?", correctAnswer: "El Cinturón de Kuiper.", options: ["El Cinturón de Kuiper.", "El Cinturón de Asteroides principal.", "La Nube de Oort interior.", "La heliopausa solar."] },
+        { id: 7, type: "multiple", prompt: "¿Qué nombre recibe la capa más externa de la atmósfera solar, visible durante un eclipse total de sol?", correctAnswer: "La corona solar.", options: ["La corona solar.", "La fotosfera.", "La cromosfera.", "La zona convectiva."] },
+        { id: 8, type: "multiple", prompt: "¿Cómo se denomina la línea imaginaria que marca la distancia media entre la Tierra y el Sol, utilizando como unidad de medida astronómica?", correctAnswer: "Unidad Astronómica (UA): unos 149,6 millones de km.", options: ["Unidad Astronómica (UA): unos 149,6 millones de km.", "Año luz (AL): unos 9,46 billones de km.", "Pársec (pc): unos 3,26 años luz.", "Radio orbital terrestre: unos 384.400 km."] },
+        { id: 9, type: "multiple", prompt: "¿Qué es la astronomía?", correctAnswer: "La ciencia que estudia los astros (planetas, estrellas, galaxias, etc.) y el origen y evolución del Universo.", options: ["La ciencia que estudia los astros (planetas, estrellas, galaxias, etc.) y el origen y evolución del Universo.", "La creencia que interpreta cómo la posición de los astros determina el destino humano.", "La ingeniería dedicada exclusivamente a fabricar satélites meteorológicos.", "La rama de la química que analiza únicamente las rocas terrestres."] },
+        { id: 10, type: "multiple", prompt: "¿Quién fue Nicolás Copérnico?", correctAnswer: "Astrónomo polaco (1473-1543) que propuso el modelo heliocéntrico: el Sol, y no la Tierra, es el centro del sistema.", options: ["Astrónomo polaco (1473-1543) que propuso el modelo heliocéntrico: el Sol, y no la Tierra, es el centro del sistema.", "Astrónomo alemán (1571-1630) que descubrió las tres leyes del movimiento planetario.", "Físico italiano (1564-1642) que descubrió las cuatro lunas mayores de Júpiter.", "Astrónomo inglés (1643-1727) que formuló la ley de gravitación universal."] },
+        { id: 11, type: "multiple", prompt: "¿Cuáles fueron los aportes más significativos de Galileo Galilei en Astronomía?", correctAnswer: "Perfeccionó el telescopio y descubrió las cuatro lunas mayores de Júpiter, las fases de Venus, los cráteres de la Luna y las manchas solares, lo que respaldó el heliocentrismo.", options: ["Perfeccionó el telescopio y descubrió las cuatro lunas mayores de Júpiter, las fases de Venus, los cráteres de la Luna y las manchas solares, lo que respaldó el heliocentrismo.", "Descubrió Plutón, formuló la teoría de la relatividad y midió la radiación cósmica de fondo.", "Inventó el espectroscopio moderno y clasificó las galaxias en espirales y elípticas.", "Calculó la distancia a Próxima Centauri y propuso la existencia de la Nube de Oort."] },
+        { id: 12, type: "multiple", prompt: "¿Cómo se llaman los restos de meteoroides que logran atravesar la atmósfera terrestre y chocar contra la superficie?", correctAnswer: "Meteoritos.", options: ["Meteoritos.", "Meteoros.", "Cometas.", "Planetesimales."] },
+        { id: 13, type: "multiple", prompt: "¿Qué son las nebulosas?", correctAnswer: "Nubes de gas y polvo interestelar; en algunas nacen estrellas y otras son restos de estrellas moribundas.", options: ["Nubes de gas y polvo interestelar; en algunas nacen estrellas y otras son restos de estrellas moribundas.", "Cúmulos de millones de estrellas viejas sin presencia de gas ni polvo.", "Galaxias enanas irregulares situadas fuera del Universo observable.", "Regiones vacías del espacio donde no existe gravedad ni materia."] },
+        { id: 14, type: "multiple", prompt: "¿Qué son las constelaciones?", correctAnswer: "Agrupaciones aparentes de estrellas a las que se dio nombre y figura para orientarse; hay 88 reconocidas oficialmente.", options: ["Agrupaciones aparentes de estrellas a las que se dio nombre y figura para orientarse; hay 88 reconocidas oficialmente.", "Sistemas físicos de estrellas que orbitan todas a la misma distancia exacta de la Tierra.", "Nubes moleculares donde nacen planetas rocosos; hay 12 reconocidas oficialmente.", "Galaxias espirales cercanas visibles a simple vista; hay 44 reconocidas oficialmente."] },
+        { id: 15, type: "multiple", prompt: "¿Qué características orbitacionales diferencian a un cometa de un asteroide?", correctAnswer: "Los cometas tienen órbitas muy elípticas y lejanas, y desarrollan coma y cola cerca del Sol. Los asteroides tienen órbitas más circulares, sobre todo entre Marte y Júpiter, y no tienen cola.", options: ["Los cometas tienen órbitas muy elípticas y lejanas, y desarrollan coma y cola cerca del Sol. Los asteroides tienen órbitas más circulares, sobre todo entre Marte y Júpiter, y no tienen cola.", "Los asteroides tienen órbitas muy elípticas y cola de gas; los cometas son circulares y sin cola.", "Ambos orbitan únicamente entre Mercurio y Venus y desarrollan colas de polvo brillante.", "Los cometas orbitan en círculo perfecto alrededor de Júpiter y carecen de hielo."] },
+        { id: 16, type: "multiple", prompt: "¿Qué nombre recibe la estrella más brillante del cielo nocturno visto desde la Tierra?", correctAnswer: "Sirio.", options: ["Sirio.", "Polaris.", "Betelgeuse.", "Vega."] },
+        { id: 17, type: "multiple", prompt: "¿Qué cataclismo estelar marca el final de la vida de una estrella supermasiva?", correctAnswer: "Una supernova.", options: ["Una supernova.", "Una nebulosa planetaria.", "Una mancha solar.", "Un eclipse anular."] },
+        { id: 18, type: "multiple", prompt: "¿Qué es el viento solar?", correctAnswer: "Flujo continuo de partículas cargadas (protones y electrones) que sale del Sol hacia el espacio.", options: ["Flujo continuo de partículas cargadas (protones y electrones) que sale del Sol hacia el espacio.", "Una corriente de aire caliente que circula en la atmósfera baja de la Tierra.", "La vibración sonora de las manchas solares al desplazarse por la fotosfera.", "Un haz de luz ultravioleta reflejado por los anillos de Saturno."] },
+        { id: 19, type: "multiple", prompt: "¿Cómo se llama la estrella más cercana a nuestro sistema solar?", correctAnswer: "Próxima Centauri, a unos 4,24 años luz.", options: ["Próxima Centauri, a unos 4,24 años luz.", "Sirio A, a unos 8,6 años luz.", "Alfa Centauri A, a unos 1,5 años luz.", "Estrella de Barnard, a unos 12 años luz."] },
+        { id: 20, type: "multiple", prompt: "¿Qué es la Nebulosa de Orión?", correctAnswer: "Una nebulosa de emisión (M42), a unos 1.340 años luz, donde nacen nuevas estrellas.", options: ["Una nebulosa de emisión (M42), a unos 1.340 años luz, donde nacen nuevas estrellas.", "Una galaxia espiral gigante (M31), a unos 2,5 millones de años luz.", "Un agujero negro supermasivo en el centro de la Vía Láctea.", "Un cúmulo globular de estrellas viejas situado en el Cinturón de Kuiper."] },
+        { id: 21, type: "multiple", prompt: "¿Cuál es el sucesor infrarrojo del Hubble, lanzada conjuntamente por la NASA, la ESA y la CSA en diciembre de 2021?", correctAnswer: "El Telescopio Espacial James Webb (JWST).", options: ["El Telescopio Espacial James Webb (JWST).", "El Telescopio Espacial Spitzer.", "El Observatorio de Rayos X Chandra.", "El Telescopio Espacial Kepler."] },
+        { id: 22, type: "multiple", prompt: "¿Qué mide exactamente la escala de magnitudes astronómicas?", correctAnswer: "El brillo de los astros, en una escala logarítmica inversa: a menor número, mayor brillo.", options: ["El brillo de los astros, en una escala logarítmica inversa: a menor número, mayor brillo.", "El diámetro real de los planetas en kilómetros, en escala lineal directa.", "La distancia de las estrellas en años luz: a mayor número, mayor cercanía.", "La masa de las galaxias en masas solares."] },
+        { id: 23, type: "multiple", prompt: "¿Qué es la astrometría?", correctAnswer: "La medición precisa de posiciones, distancias y movimientos de los astros.", options: ["La medición precisa de posiciones, distancias y movimientos de los astros.", "El análisis de la composición química de una estrella mediante su espectro.", "El estudio de los cráteres volcánicos en los satélites de Júpiter.", "La construcción de relojes atómicos para naves interplanetarias."] },
+        { id: 24, type: "multiple", prompt: "¿Qué instrumento óptico se utiliza para descomponer la luz de un astro en su espectro de colores, permitiendo conocer su composición química?", correctAnswer: "El espectroscopio (espectrógrafo).", options: ["El espectroscopio (espectrógrafo).", "El astrolabio.", "El coronógrafo.", "El fotómetro simple."] },
+        { id: 25, type: "multiple", prompt: "¿Qué son cúmulos estelares?", correctAnswer: "Grupos de estrellas unidas por la gravedad que nacieron de la misma nube; pueden ser abiertos (jóvenes) o globulares (antiguos y esféricos).", options: ["Grupos de estrellas unidas por la gravedad que nacieron de la misma nube; pueden ser abiertos (jóvenes) o globulares (antiguos y esféricos).", "Conjuntos de planetas enanos que orbitan una enana marrón sin gravedad mutua.", "Alineaciones ópticas casuales de galaxias lejanas vistas desde la Tierra.", "Nubes de polvo oscuro que carecen por completo de estrellas en su interior."] },
+        { id: 26, type: "multiple", prompt: "¿Qué son las galaxias?", correctAnswer: "Enormes sistemas de estrellas, gas, polvo y materia oscura unidos por la gravedad.", options: ["Enormes sistemas de estrellas, gas, polvo y materia oscura unidos por la gravedad.", "Grupos pequeños de asteroides ubicados entre las órbitas de Marte y Júpiter.", "Capas externas de gas ionizado que rodean a una estrella gigante roja.", "Satélites naturales de gran tamaño que orbitan planetas gaseosos."] },
+        { id: 27, type: "multiple", prompt: "¿Cómo se pueden clasificar las galaxias según su aspecto, su estructura y su posición respecto a la Tierra?", correctAnswer: "Por su aspecto: elípticas, espirales, lenticulares e irregulares. Por su estructura: con barra o sin ella, y de núcleo activo o normal. Por su posición: vistas de cara, de canto o inclinadas.", options: ["Por su aspecto: elípticas, espirales, lenticulares e irregulares. Por su estructura: con barra o sin ella, y de núcleo activo o normal. Por su posición: vistas de cara, de canto o inclinadas.", "Únicamente por su color aparente: azules, amarillas y rojas.", "Por su ubicación dentro del Sistema Solar: interiores, exteriores y transneptunianas.", "Por su temperatura superficial en clases espectrales O, B, A, F, G, K y M."] },
+        { id: 28, type: "multiple", prompt: "¿Qué gas compone principalmente la atmósfera de Venus, generando un potente efecto invernadero desbocado?", correctAnswer: "Dióxido de carbono (CO2), cerca del 96%.", options: ["Dióxido de carbono (CO2), cerca del 96%.", "Nitrógeno (N2), cerca del 78%.", "Metano (CH4), cerca del 90%.", "Hidrógeno (H2), cerca del 85%."] },
+        { id: 29, type: "multiple", prompt: "¿Qué nombre recibe la hipotética nube esférica de cometas que marca el límite exterior del sistema solar?", correctAnswer: "La Nube de Oort.", options: ["La Nube de Oort.", "El Cinturón de Kuiper.", "La Nebulosa de Orión.", "El Cinturón de Van Allen."] },
+        { id: 30, type: "multiple", prompt: "¿Por qué Urano tiene una inclinación axial tan extrema (aproximadamente 98 grados)?", correctAnswer: "Se cree que por uno o varios impactos gigantes durante su formación, que lo \"volcaron\".", options: ["Se cree que por uno o varios impactos gigantes durante su formación, que lo \"volcaron\".", "Porque su núcleo está compuesto de helio líquido que desequilibra su rotación.", "Debido a la atracción gravitacional directa de los anillos de Saturno.", "Porque carece por completo de campo magnético y de satélites naturales."] },
+        { id: 31, type: "multiple", prompt: "¿Cuál fue la misión espacial que logró visitar y fotografiar de cerca a Plutón en el año 2015?", correctAnswer: "New Horizons, de la NASA.", options: ["New Horizons, de la NASA.", "Voyager 1, de la NASA.", "Cassini-Huygens, de la NASA y la ESA.", "Juno, de la NASA."] },
+        { id: 32, type: "multiple", prompt: "¿Qué es la resonancia orbital en el contexto de los satélites galileanos de Júpiter (Ío, Europa y Ganímedes)?", correctAnswer: "Una relación entre períodos orbitales en proporción de números enteros: Ío, Europa y Ganímedes están en resonancia 4:2:1, lo que genera calentamiento por mareas (volcanes de Ío).", options: ["Una relación entre períodos orbitales en proporción de números enteros: Ío, Europa y Ganímedes están en resonancia 4:2:1, lo que genera calentamiento por mareas (volcanes de Ío).", "Una alineación fija en línea recta que ocurre cada 500 años sin efecto gravitatorio.", "La pérdida progresiva de velocidad que hará que los tres satélites caigan en Júpiter.", "Un fenómeno electromagnético 1:1:1 que congela la superficie volcánica de Ío."] },
+        { id: 33, type: "multiple", prompt: "¿Cómo se llama el diagrama que relaciona la luminosidad (magnitud absoluta) de las estrellas con su temperatura superficial (tipo espectral)?", correctAnswer: "Diagrama de Hertzsprung-Russell (H-R).", options: ["Diagrama de Hertzsprung-Russell (H-R).", "Diagrama de fases de Kepler.", "Secuencia morfológica de Hubble.", "Curva de rotación galáctica."] },
+        { id: 34, type: "multiple", prompt: "¿En qué etapa de la secuencia principal o posterior del diagrama H-R pasa la mayor parte de su vida una estrella?", correctAnswer: "En la secuencia principal.", options: ["En la secuencia principal.", "En la rama de las gigantes rojas.", "En la etapa de enana blanca.", "En la fase de protoestrella en colapso."] },
+        { id: 35, type: "multiple", prompt: "¿Qué proceso nuclear es la fuente principal de energía en el núcleo de las estrellas durante su etapa activa?", correctAnswer: "La fusión nuclear de hidrógeno en helio.", options: ["La fusión nuclear de hidrógeno en helio.", "La fisión nuclear de uranio y torio.", "La fusión de hierro en elementos pesados.", "La combustión química de hidrógeno y oxígeno."] },
+        { id: 36, type: "multiple", prompt: "¿Cuál es el destino final evolutivo de una estrella de masa similar a la del Sol tras expulsar sus capas externas?", correctAnswer: "Una enana blanca.", options: ["Una enana blanca.", "Un agujero negro.", "Una estrella de neutrones.", "Un cuásar."] },
+        { id: 37, type: "multiple", prompt: "¿Qué objeto extremadamente denso y compuesto casi en su totalidad por neutrones puede quedar tras una supernova?", correctAnswer: "Una estrella de neutrones.", options: ["Una estrella de neutrones.", "Una enana marrón.", "Una gigante roja.", "Una nube molecular."] },
+        { id: 38, type: "multiple", prompt: "¿Qué define el \"horizonte de eventos\" de un agujero negro?", correctAnswer: "La frontera más allá de la cual nada, ni siquiera la luz, puede escapar.", options: ["La frontera más allá de la cual nada, ni siquiera la luz, puede escapar.", "El borde exterior del disco de acreción donde la gravedad desaparece.", "La corteza sólida de hierro que rodea el centro de un agujero negro.", "La órbita segura más cercana donde pueden existir planetas habitables."] },
+        { id: 39, type: "multiple", prompt: "¿Qué indica el índice de color de una estrella?", correctAnswer: "Su temperatura superficial: es la diferencia de brillo entre dos filtros de color; las estrellas azules son más calientes y las rojas más frías.", options: ["Su temperatura superficial: es la diferencia de brillo entre dos filtros de color; las estrellas azules son más calientes y las rojas más frías.", "Su distancia exacta a la Tierra: las estrellas azules están más cerca y las rojas más lejos.", "Su edad en miles de millones de años independientemente de su masa.", "La cantidad de planetas rocosos que orbitan a su alrededor."] },
+        { id: 40, type: "multiple", prompt: "¿Qué nombre recibe una nube masiva de gas interestelar y polvo donde nacen nuevas estrellas?", correctAnswer: "Nube molecular.", options: ["Nube molecular.", "Halo galáctico.", "Corona solar.", "Cinturón de Kuiper."] },
+        { id: 41, type: "multiple", prompt: "¿Qué nombre recibe nuestra galaxia, un sistema espiral barrado que contiene al sistema solar?", correctAnswer: "La Vía Láctea.", options: ["La Vía Láctea.", "Andrómeda (M31).", "Galaxia del Triángulo (M33).", "Gran Nube de Magallanes."] },
+        { id: 42, type: "multiple", prompt: "¿Cuál es la galaxia espiral grande más cercana a la Vía Láctea?", correctAnswer: "Andrómeda (M31), a unos 2,5 millones de años luz.", options: ["Andrómeda (M31), a unos 2,5 millones de años luz.", "Galaxia del Sombrero (M104), a unos 29 millones de años luz.", "Centaurus A, a unos 13 millones de años luz.", "Galaxia de Bode (M81), a unos 12 millones de años luz."] },
+        { id: 43, type: "multiple", prompt: "¿Qué teoría científica describe el origen del universo a partir de una gran explosión o expansión inicial hace aproximadamente 13.800 millones de años?", correctAnswer: "La teoría del Big Bang.", options: ["La teoría del Big Bang.", "La teoría del estado estacionario.", "La hipótesis nebular.", "El modelo geocéntrico."] },
+        { id: 44, type: "multiple", prompt: "¿Qué objetivos científicos persigue el Telescopio Espacial James Webb (JWST) en comparación con sus predecesores?", correctAnswer: "Observa en infrarrojo para estudiar las primeras estrellas y galaxias, el nacimiento de estrellas y planetas, y las atmósferas de exoplanetas; es más sensible que el Hubble para objetos lejanos y fríos.", options: ["Observa en infrarrojo para estudiar las primeras estrellas y galaxias, el nacimiento de estrellas y planetas, y las atmósferas de exoplanetas; es más sensible que el Hubble para objetos lejanos y fríos.", "Observa únicamente en rayos gamma para estudiar el núcleo interno de la Tierra.", "Sustituye a los satélites de comunicaciones terrestres en órbita geoestacionaria.", "Está diseñado exclusivamente para fotografiar la superficie de Marte y Mercurio."] },
+        { id: 45, type: "multiple", prompt: "¿Qué son los agujeros negros supermasivos y dónde se localizan habitualmente?", correctAnswer: "Agujeros negros de millones a miles de millones de masas solares, situados en el centro de casi todas las galaxias grandes (Sagitario A* en la Vía Láctea).", options: ["Agujeros negros de millones a miles de millones de masas solares, situados en el centro de casi todas las galaxias grandes (Sagitario A* en la Vía Láctea).", "Agujeros negros diminutos ubicados en los bordes exteriores del Sistema Solar.", "Estrellas de neutrones gigantes situadas exclusivamente en cúmulos abiertos.", "Regiones sin gravedad ubicadas en el interior de los cometas periódicos."] },
+        { id: 46, type: "multiple", prompt: "¿Qué son los rayos cósmicos y cuál es su origen probable en el medio interestelar?", correctAnswer: "Partículas de muy alta energía (protones y núcleos atómicos) que viajan casi a la velocidad de la luz; provienen probablemente de supernovas, púlsares y núcleos galácticos activos.", options: ["Partículas de muy alta energía (protones y núcleos atómicos) que viajan casi a la velocidad de la luz; provienen probablemente de supernovas, púlsares y núcleos galácticos activos.", "Rayos de luz visible de baja energía reflejados por la superficie de la Luna.", "Ondas de radio emitidas por los océanos terrestres hacia el espacio.", "Fragmentos de hielo procedentes del Cinturón de Asteroides."] },
+        { id: 47, type: "multiple", prompt: "¿Cómo se forman los elementos químicos pesados en el universo (nucleosíntesis estelar y colisiones de estrellas de neutrones)?", correctAnswer: "El Big Bang produjo hidrógeno y helio; las estrellas fabrican los elementos hasta el hierro; los más pesados se forman por captura de neutrones en supernovas y en colisiones de estrellas de neutrones.", options: ["El Big Bang produjo hidrógeno y helio; las estrellas fabrican los elementos hasta el hierro; los más pesados se forman por captura de neutrones en supernovas y en colisiones de estrellas de neutrones.", "Todos los elementos pesados se formaron ya completos en el primer instante del Big Bang.", "Las estrellas fabrican todos los elementos hasta el uranio mediante fisión en su atmósfera.", "Se originan únicamente dentro de los planetas gigantes por presión atmosférica."] },
+        { id: 48, type: "multiple", prompt: "¿Qué son las enanas blancas y qué proceso físico evita que colapsen bajo su propia gravedad (presión de degeneración de electrones)?", correctAnswer: "Núcleos remanentes muy densos de estrellas de masa baja; la presión de degeneración de los electrones las sostiene hasta unas 1,4 masas solares.", options: ["Núcleos remanentes muy densos de estrellas de masa baja; la presión de degeneración de los electrones las sostiene hasta unas 1,4 masas solares.", "Estrellas jóvenes de fusión de helio sostenidas por presión de radiación solar.", "Agujeros negros pequeños sostenidos por la rotación de sus anillos.", "Nubes de gas frío sostenidas por el campo magnético de galaxias cercanas."] },
+        { id: 49, type: "multiple", prompt: "¿Qué son las galaxias elípticas, espirales e irregulares según la secuencia de clasificación de Hubble?", correctAnswer: "Las elípticas son ovaladas y de estrellas viejas; las espirales tienen disco con brazos y formación estelar; las irregulares carecen de forma definida y tienen mucho gas y estrellas jóvenes.", options: ["Las elípticas son ovaladas y de estrellas viejas; las espirales tienen disco con brazos y formación estelar; las irregulares carecen de forma definida y tienen mucho gas y estrellas jóvenes.", "Las espirales son ovaladas y viejas; las elípticas tienen brazos espirales y mucho gas.", "Todas tienen disco plano con brazos y carecen por completo de estrellas jóvenes.", "Las irregulares son las más esféricas y antiguas, sin gas ni formación estelar."] },
+        { id: 50, type: "multiple", prompt: "¿Qué son las lentes gravitacionales y cómo permiten a los astrónomos observar objetos muy distantes y ocultos?", correctAnswer: "La gravedad de un objeto masivo curva la luz de otro situado detrás; actúa como una lupa natural que amplifica objetos muy lejanos.", options: ["La gravedad de un objeto masivo curva la luz de otro situado detrás; actúa como una lupa natural que amplifica objetos muy lejanos.", "Lentes de cristal instaladas en telescopios terrestres para filtrar la luz infrarroja.", "Campos magnéticos planetarios que desvían asteroides lejos de la Tierra.", "Espejos de hielo en la Nube de Oort que reflejan la luz de las estrellas."] },
+        { id: 51, type: "multiple", prompt: "¿Cómo funciona la espectroscopía astronómica y qué nos enseña sobre la composición química y el movimiento de los astros?", correctAnswer: "Descompone la luz en un espectro: las líneas revelan los elementos químicos y la temperatura, y su desplazamiento (efecto Doppler) indica si el astro se acerca o se aleja.", options: ["Descompone la luz en un espectro: las líneas revelan los elementos químicos y la temperatura, y su desplazamiento (efecto Doppler) indica si el astro se acerca o se aleja.", "Mide el diámetro de los planetas contando cráteres sin analizar la luz.", "Calcula la masa de una estrella únicamente por su brillo aparente nocturno.", "Separa los rayos cósmicos de los cometas mediante un campo magnético."] },
+        { id: 52, type: "multiple", prompt: "¿Qué son los cuásares y los núcleos galácticos activos (AGN)?", correctAnswer: "Un AGN es el núcleo muy luminoso de una galaxia, alimentado por un agujero negro supermasivo que devora materia; los cuásares son los más brillantes y lejanos.", options: ["Un AGN es el núcleo muy luminoso de una galaxia, alimentado por un agujero negro supermasivo que devora materia; los cuásares son los más brillantes y lejanos.", "Son planetas enanos helados que orbitan estrellas de neutrones cercanas.", "Son nebulosas oscuras sin emisión de energía en los bordes de las galaxias.", "Son satélites naturales que brillan con luz propia dentro del Sistema Solar."] },
+        { id: 53, type: "multiple", prompt: "¿Qué pruebas observacionales respaldan la teoría del Big Bang como origen del Universo?", correctAnswer: "La expansión del Universo (corrimiento al rojo de las galaxias), la radiación cósmica de fondo, la abundancia de elementos ligeros (hidrógeno, helio) y la evolución de las galaxias.", options: ["La expansión del Universo (corrimiento al rojo de las galaxias), la radiación cósmica de fondo, la abundancia de elementos ligeros (hidrógeno, helio) y la evolución de las galaxias.", "Únicamente el tamaño de los anillos de Saturno y la inclinación axial de Urano.", "Solo el descubrimiento de los cráteres lunares y las fases de Venus.", "La rotación rápida de Júpiter y la existencia de manchas solares periódicas."] },
+        { id: 54, type: "multiple", prompt: "¿Cómo se produce la energía en el núcleo del Sol a través de la fusión nuclear (cadena protón - protón)?", correctAnswer: "A unos 15 millones de °C, los protones se fusionan por etapas (deuterio, helio-3, helio-4) y una pequeña parte de la masa se libera como energía (E = mc²).", options: ["A unos 15 millones de °C, los protones se fusionan por etapas (deuterio, helio-3, helio-4) y una pequeña parte de la masa se libera como energía (E = mc²).", "A unos 5.500 °C, los átomos de helio se fisionan en hidrógeno sin liberar energía.", "Por combustión química de hidrógeno y oxígeno a baja presión en la fotosfera.", "Por contracción mecánica constante sin reacciones nucleares en su interior."] },
+        { id: 55, type: "multiple", prompt: "¿Cómo se explica el ciclo de vida de una estrella masiva en comparación con una estrella de masa baja como el Sol?", correctAnswer: "Ambas nacen en una nube molecular. El Sol pasa a gigante roja y termina como enana blanca; la estrella masiva vive menos, explota como supernova y deja una estrella de neutrones o un agujero negro.", options: ["Ambas nacen en una nube molecular. El Sol pasa a gigante roja y termina como enana blanca; la estrella masiva vive menos, explota como supernova y deja una estrella de neutrones o un agujero negro.", "Ambas nacen en agujeros negros; la estrella masiva vive más tiempo y termina como enana blanca.", "El Sol explota como supernova y la estrella masiva se enfría hasta ser un planeta enano.", "Las estrellas masivas no nacen en nubes moleculares y nunca agotan su combustible."] },
+        { id: 56, type: "multiple", prompt: "¿Qué es un año luz y por qué se utiliza esta unidad de medida en lugar de los kilómetros?", correctAnswer: "La distancia que recorre la luz en un año (unos 9,46 billones de km); se usa porque en kilómetros las cifras serían impracticables.", options: ["La distancia que recorre la luz en un año (unos 9,46 billones de km); se usa porque en kilómetros las cifras serían impracticables.", "El tiempo que tarda la Tierra en dar una vuelta al Sol; se usa para medir siglos.", "La velocidad máxima de una nave espacial; se usa para calcular órbitas lunares.", "La distancia media entre la Tierra y el Sol; se usa por exactitud decimal."] },
+        { id: 57, type: "multiple", prompt: "¿Qué es el Sol y en qué etapa de su vida estelar se encuentra actualmente?", correctAnswer: "La estrella central del sistema solar, una enana amarilla (G2V) en la secuencia principal, con unos 4.600 millones de años: va por la mitad de su vida.", options: ["La estrella central del sistema solar, una enana amarilla (G2V) en la secuencia principal, con unos 4.600 millones de años: va por la mitad de su vida.", "Una gigante roja en fase terminal, con unos 12.000 millones de años de edad.", "Una enana blanca enfriándose lentamente, con unos 1.000 millones de años.", "Una estrella de neutrones en el centro galáctico, con unos 13.800 millones de años."] },
+        { id: 58, type: "multiple", prompt: "¿Qué son los anillos de Saturno y de qué están principalmente compuestos?", correctAnswer: "Sistema de partículas que orbitan el planeta, hechas principalmente de hielo de agua con algo de roca y polvo.", options: ["Sistema de partículas que orbitan el planeta, hechas principalmente de hielo de agua con algo de roca y polvo.", "Estructuras sólidas rígidas de hierro y níquel fundido unidas al ecuador del planeta.", "Bandas de gas metano líquido comprimido por la gravedad de Titán.", "Satélites gigantes inmóviles compuestos exclusivamente de azufre volcánico."] },
+        { id: 59, type: "multiple", prompt: "¿Qué es la Estación Espacial Internacional (EEI) y qué tipo de investigaciones científicas se realizan en ella?", correctAnswer: "Un laboratorio orbital a unos 400 km de altura (NASA, Roscosmos, ESA, JAXA y CSA); allí se investiga en microgravedad: biología, medicina, materiales, ciencias de la Tierra y tecnologías para viajes espaciales.", options: ["Un laboratorio orbital a unos 400 km de altura (NASA, Roscosmos, ESA, JAXA y CSA); allí se investiga en microgravedad: biología, medicina, materiales, ciencias de la Tierra y tecnologías para viajes espaciales.", "Un telescopio infrarrojo no tripulado ubicado más allá de la órbita de Neptuno.", "Una base permanente construida en la superficie de la Luna por una sola agencia.", "Un satélite meteorológico geoestacionario a 36.000 km de altura."] },
+        { id: 60, type: "multiple", prompt: "¿Por qué Venus es el planeta más caliente del Sistema Solar a pesar de no ser el más cercano al Sol?", correctAnswer: "Por su atmósfera densa de CO2, que causa un efecto invernadero extremo (unos 465 °C).", options: ["Por su atmósfera densa de CO2, que causa un efecto invernadero extremo (unos 465 °C).", "Porque su núcleo magnético genera más calor interno que el de Júpiter.", "Porque su órbita cruza por dentro de la corona solar cada verano.", "Porque carece de atmósfera y absorbe directamente los rayos cósmicos."] },
+        { id: 61, type: "multiple", prompt: "¿Por qué Plutón fue reclasificado como \"planeta enano\" en 2006 por la Unión Astronómica Internacional (UAI)?", correctAnswer: "Porque no ha \"despejado\" su órbita: la comparte con muchos otros cuerpos del Cinturón de Kuiper.", options: ["Porque no ha \"despejado\" su órbita: la comparte con muchos otros cuerpos del Cinturón de Kuiper.", "Porque dejó de orbitar alrededor del Sol y pasó a ser luna de Neptuno.", "Porque perdió su forma esférica tras colisionar con un asteroide.", "Porque se descubrió que está compuesto enteramente de gas hidrógeno."] },
+        { id: 62, type: "multiple", prompt: "¿Qué son las ondas de choque interestelares y cómo estimulan la formación estelar en las nubes moleculares?", correctAnswer: "Frentes de compresión generados por supernovas o vientos estelares; al comprimir la nube aumentan su densidad y provocan el colapso que forma estrellas.", options: ["Frentes de compresión generados por supernovas o vientos estelares; al comprimir la nube aumentan su densidad y provocan el colapso que forma estrellas.", "Ondas sonoras ordinarias que evaporan y destruyen todas las nubes moleculares.", "Corrientes de agua líquida que viajan por el vacío entre estrellas cercanas.", "Pulsos magnéticos que impiden que el gas interestelar se agrupe por gravedad."] }
+      ];
+
+      /* =====================================================================
+         3. ESTADO GLOBAL DE LA APLICACIÓN
+         ===================================================================== */
+      var state = {
+        teachers: [],
+        students: [],
+        evaluations: [],
+        submissions: [],
+        session: null, // { role: 'teacher' | 'student', user: {...} }
+
+        // Estado del estudiante resolviendo una evaluación
+        activeEval: null,
+        examOrderIndices: [],
+        examOptionsMap: {},
+        examAnswers: {},
+        examOrderMode: "original", // "original" | "shuffled"
+        examViewMode: "list",      // "list" | "one"
+        examOneIndex: 0,
+        examSubmitted: false,
+        silentStartTime: null,
+        silentElapsedSec: 0,
+        silentTimerHandle: null,
+
+        // Estado del generador docente
+        draftQuestions: []
+      };
+
+      /* =====================================================================
+         4. UTILIDADES DE STORAGE, NORMALIZACIÓN Y FORMATO
+         ===================================================================== */
+      function showToast(msg, type) {
+        var box = document.getElementById("toast-box");
+        var txt = document.getElementById("toast-msg");
+        box.className = "alert-banner show " + (type || "alert-info");
+        txt.textContent = msg;
+      }
+
+      function hideToast() {
+        document.getElementById("toast-box").className = "alert-banner";
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[.,;:¡!¿?"'()\-]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatDuration(seconds) {
+        var s = Math.max(0, Math.floor(seconds || 0));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function nowFormatted() {
+        var d = new Date();
+        return d.toLocaleDateString("es-VE") + " " + d.toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function saveCollection(key, data) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {
+          showToast("Aviso: No se pudo guardar en el almacenamiento local del navegador.", "alert-error");
+        }
+      }
+
+      function loadCollection(key) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function bootstrapDatabase() {
+        var t = loadCollection(STORAGE_KEYS.TEACHERS);
+        var s = loadCollection(STORAGE_KEYS.STUDENTS);
+        var ev = loadCollection(STORAGE_KEYS.EVALUATIONS);
+        var sub = loadCollection(STORAGE_KEYS.SUBMISSIONS);
+
+        state.teachers = Array.isArray(t) ? t : [];
+        state.students = Array.isArray(s) ? s : [];
+        state.evaluations = Array.isArray(ev) ? ev : [];
+        state.submissions = Array.isArray(sub) ? sub : [];
+
+        // Garantizar cuenta demo docente inicial si no existe
+        var demoEmail = "docente.demo@colegiojgm.edu.ve";
+        var hasDemo = state.teachers.some(function (item) { return item.email === demoEmail; });
+        if (!hasDemo) {
+          state.teachers.push({
+            id: "TCH-DEMO-01",
+            fullName: "Prof. Rafael Morales",
+            email: demoEmail,
+            password: "JGM2026",
+            subject: "Astronomía",
+            createdAt: nowFormatted()
+          });
+          saveCollection(STORAGE_KEYS.TEACHERS, state.teachers);
+        }
+
+        // Precargar evaluación oficial de las 62 preguntas de Astronomía si no existe
+        var hasAstro = state.evaluations.some(function (item) { return item.id === "EVAL-ASTRO-62"; });
+        if (!hasAstro) {
+          state.evaluations.unshift({
+            id: "EVAL-ASTRO-62",
+            title: "Olimpiadas de Astronomía — 62 Preguntas",
+            subject: "Astronomía",
+            teacherEmail: demoEmail,
+            teacherName: "Prof. Rafael Morales",
+            questionType: "multiple",
+            questions: ASTRONOMY_62_QUESTIONS.slice(),
+            createdAt: nowFormatted(),
+            active: true
+          });
+          saveCollection(STORAGE_KEYS.EVALUATIONS, state.evaluations);
+        }
+
+        // Restaurar sesión activa si existía
+        var savedSess = loadCollection(STORAGE_KEYS.SESSION);
+        if (savedSess && savedSess.role && savedSess.user) {
+          state.session = savedSess;
+        }
+      }
+
+      function setSession(role, userObj) {
+        state.session = role && userObj ? { role: role, user: userObj } : null;
+        saveCollection(STORAGE_KEYS.SESSION, state.session);
+        renderCurrentRoute();
+      }
+
+      /* =====================================================================
+         5. CRONÓMETRO SILENCIOSO (INVISIBLE PARA EL ESTUDIANTE)
+         ===================================================================== */
+      function startSilentTimer() {
+        stopSilentTimer();
+        state.silentElapsedSec = 0;
+        state.silentStartTime = Date.now();
+        state.silentTimerHandle = window.setInterval(function () {
+          if (state.silentStartTime) {
+            state.silentElapsedSec = Math.floor((Date.now() - state.silentStartTime) / 1000);
+          }
+        }, 1000);
+      }
+
+      function stopSilentTimer() {
+        if (state.silentStartTime) {
+          state.silentElapsedSec = Math.floor((Date.now() - state.silentStartTime) / 1000);
+        }
+        if (state.silentTimerHandle) {
+          window.clearInterval(state.silentTimerHandle);
+          state.silentTimerHandle = null;
+        }
+      }
+
+      /* =====================================================================
+         6. ENRUTAMIENTO Y CABECERA INSTITUCIONAL
+         ===================================================================== */
+      function renderCurrentRoute() {
+        var authSec = document.getElementById("screen-auth");
+        var stuSec = document.getElementById("screen-student");
+        var tchSec = document.getElementById("screen-teacher");
+        var pill = document.getElementById("header-user-pill");
+        var logoutBtn = document.getElementById("btn-global-logout");
+
+        if (!state.session) {
+          stopSilentTimer();
+          authSec.style.display = "block";
+          stuSec.style.display = "none";
+          tchSec.style.display = "none";
+          pill.textContent = "Portal de Acceso";
+          logoutBtn.style.display = "none";
+          return;
+        }
+
+        logoutBtn.style.display = "inline-flex";
+
+        if (state.session.role === "student") {
+          authSec.style.display = "none";
+          stuSec.style.display = "block";
+          tchSec.style.display = "none";
+          var u = state.session.user;
+          pill.textContent = u.fullName + " (" + u.gradeSection + ") • " + u.gmail;
+          openStudentLobby();
+        } else if (state.session.role === "teacher") {
+          stopSilentTimer();
+          authSec.style.display = "none";
+          stuSec.style.display = "none";
+          tchSec.style.display = "block";
+          var t = state.session.user;
+          pill.textContent = t.fullName + " — Profesor de " + t.subject;
+          initTeacherPortal();
+        }
+      }
+
+      /* =====================================================================
+         7. FLUJO DEL ESTUDIANTE (100% NEUTRO: SIN NOTAS, SIN PORCENTAJES, SIN RELOJ)
+         ===================================================================== */
+      function openStudentLobby() {
+        stopSilentTimer();
+        state.activeEval = null;
+        document.getElementById("student-lobby-view").style.display = "block";
+        document.getElementById("student-exam-view").style.display = "none";
+
+        var u = state.session.user;
+        document.getElementById("stu-welcome-sub").textContent =
+          "Bienvenido(a) " + u.fullName + " (" + u.gradeSection + " — " + u.gmail + "). Elige una evaluación activa:";
+
+        // Poblar filtro de materias
+        var subjSelect = document.getElementById("stu-subject-filter");
+        var prevVal = subjSelect.value;
+        var subjectsMap = {};
+        for (var i = 0; i < state.evaluations.length; i++) {
+          if (state.evaluations[i].active !== false) {
+            subjectsMap[state.evaluations[i].subject] = true;
+          }
+        }
+        subjSelect.innerHTML = '<option value="all">Todas las materias</option>';
+        Object.keys(subjectsMap).sort().forEach(function (subj) {
+          var opt = document.createElement("option");
+          opt.value = subj;
+          opt.textContent = subj;
+          subjSelect.appendChild(opt);
+        });
+        if (subjectsMap[prevVal]) {
+          subjSelect.value = prevVal;
+        }
+
+        renderStudentEvaluationsGrid();
+        renderStudentParticipationHistory();
+      }
+
+      function renderStudentEvaluationsGrid() {
+        var filterSubj = document.getElementById("stu-subject-filter").value;
+        var grid = document.getElementById("stu-evaluations-grid");
+        grid.innerHTML = "";
+
+        var activeList = state.evaluations.filter(function (ev) {
+          var isAct = ev.active !== false;
+          var matchSubj = filterSubj === "all" || ev.subject === filterSubj;
+          return isAct && matchSubj;
+        });
+
+        if (activeList.length === 0) {
+          grid.innerHTML =
+            '<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--slate-500); background:var(--slate-50); border-radius:var(--radius-md); border:1px dashed var(--slate-300);">' +
+            "No hay evaluaciones activas disponibles en esta categoría en este momento." +
+            "</div>";
+          return;
+        }
+
+        var stuGmail = state.session.user.gmail;
+        var deliveredIds = {};
+        for (var k = 0; k < state.submissions.length; k++) {
+          if (state.submissions[k].studentGmail === stuGmail) {
+            deliveredIds[state.submissions[k].evaluationId] = true;
+          }
+        }
+
+        var typeLabels = {
+          multiple: "Selección Simple",
+          true_false: "Verdadero o Falso",
+          completion: "Completación",
+          mixed: "Evaluación Mixta"
+        };
+
+        for (var i = 0; i < activeList.length; i++) {
+          (function (ev) {
+            var alreadyDone = !!deliveredIds[ev.id];
+            var card = document.createElement("div");
+            card.className = "eval-card";
+
+            card.innerHTML =
+              "<div>" +
+              '<div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">' +
+              '<span class="badge badge-navy">' + escapeHtml(ev.subject) + "</span>" +
+              '<span class="badge ' + (alreadyDone ? "badge-emerald" : "badge-slate") + '">' +
+              (alreadyDone ? "✓ Entregada" : (typeLabels[ev.questionType] || "Evaluación")) +
+              "</span>" +
+              "</div>" +
+              '<h3 style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-bottom:4px;">' +
+              escapeHtml(ev.title) +
+              "</h3>" +
+              '<p style="font-size:0.82rem; color:var(--slate-600);">' +
+              "Docente: <strong>" + escapeHtml(ev.teacherName) + "</strong><br/>" +
+              "Cantidad de reactivos: <strong>" + ev.questions.length + " preguntas</strong>" +
+              "</p>" +
+              "</div>";
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-sm " + (alreadyDone ? "" : "btn-primary");
+            btn.textContent = alreadyDone ? "Presentar Nuevamente →" : "Iniciar Evaluación →";
+            btn.addEventListener("click", function () {
+              startStudentEvaluation(ev);
+            });
+
+            card.appendChild(btn);
+            grid.appendChild(card);
+          })(activeList[i]);
+        }
+      }
+
+      function renderStudentParticipationHistory() {
+        var tbody = document.getElementById("stu-history-tbody");
+        var stuGmail = state.session.user.gmail;
+        var mySubs = state.submissions.filter(function (s) {
+          return s.studentGmail === stuGmail;
+        });
+
+        tbody.innerHTML = "";
+        if (mySubs.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--slate-500);">' +
+            "Aún no has entregado evaluaciones con tu cuenta " + escapeHtml(stuGmail) + "." +
+            "</td></tr>";
+          return;
+        }
+
+        for (var i = 0; i < mySubs.length; i++) {
+          var s = mySubs[i];
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + escapeHtml(s.evaluationTitle) + "</strong></td>" +
+            '<td><span class="badge badge-navy">' + escapeHtml(s.subject) + "</span></td>" +
+            "<td>" + escapeHtml(s.teacherEmail) + "</td>" +
+            "<td>" + escapeHtml(s.submittedAt) + "</td>" +
+            '<td><span class="badge badge-emerald">✓ Entregado</span></td>';
+          tbody.appendChild(tr);
+        }
+      }
+
+      function startStudentEvaluation(ev) {
+        state.activeEval = ev;
+        state.examOrderMode = "original";
+        state.examViewMode = "list";
+        state.examAnswers = {};
+        state.examOneIndex = 0;
+        state.examSubmitted = false;
+
+        buildExamOrderAndOptions();
+        startSilentTimer();
+
+        document.getElementById("student-lobby-view").style.display = "none";
+        document.getElementById("student-exam-view").style.display = "block";
+        document.getElementById("stu-receipt-box").style.display = "none";
+        document.getElementById("stu-questions-container").style.display = "block";
+
+        renderStudentExam();
+      }
+
+      function buildExamOrderAndOptions() {
+        var qs = state.activeEval.questions;
+        var indices = [];
+        for (var i = 0; i < qs.length; i++) {
+          indices.push(i);
+        }
+        state.examOrderIndices = state.examOrderMode === "shuffled" ? shuffleArray(indices) : indices;
+        state.examOptionsMap = {};
+
+        for (var j = 0; j < qs.length; j++) {
+          var q = qs[j];
+          if (q.type === "multiple") {
+            var baseOpts = (q.options && q.options.length > 0) ? q.options.slice() : [q.correctAnswer];
+            if (state.examOrderMode === "shuffled") {
+              state.examOptionsMap[q.id] = shuffleArray(baseOpts);
+            } else {
+              var rot = q.id % baseOpts.length;
+              state.examOptionsMap[q.id] = baseOpts.slice(rot).concat(baseOpts.slice(0, rot));
+            }
+          }
+        }
+        state.examOneIndex = 0;
+      }
+
+      function renderStudentExam() {
+        var ev = state.activeEval;
+        var qs = ev.questions;
+        var total = qs.length;
+        var answeredCount = 0;
+
+        for (var k = 0; k < qs.length; k++) {
+          var val = state.examAnswers[qs[k].id];
+          if (val !== undefined && String(val).trim() !== "") {
+            answeredCount++;
+          }
+        }
+
+        var pctProgress = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+        var u = state.session.user;
+
+        document.getElementById("active-eval-subject-badge").textContent = ev.subject;
+        document.getElementById("active-eval-title").textContent = ev.title;
+        document.getElementById("stu-exam-profile-line").textContent =
+          "Estudiante: " + u.fullName + " | Cédula: " + u.cedula + " | " + u.gradeSection;
+        document.getElementById("stu-exam-progress-text").textContent =
+          "Respondidas: " + answeredCount + " de " + total;
+        document.getElementById("stu-exam-progress-fill").style.width = pctProgress + "%";
+
+        document.getElementById("btn-stu-order-orig").className =
+          "btn btn-sm" + (state.examOrderMode === "original" ? " btn-active-pill" : "");
+        document.getElementById("btn-stu-order-rand").className =
+          "btn btn-sm" + (state.examOrderMode === "shuffled" ? " btn-active-pill" : "");
+        document.getElementById("btn-stu-view-list").className =
+          "btn btn-sm" + (state.examViewMode === "list" ? " btn-active-pill" : "");
+        document.getElementById("btn-stu-view-one").className =
+          "btn btn-sm" + (state.examViewMode === "one" ? " btn-active-pill" : "");
+
+        var container = document.getElementById("stu-questions-container");
+        if (state.examSubmitted) {
+          container.style.display = "none";
+          document.getElementById("stu-receipt-box").style.display = "block";
+          return;
+        }
+
+        container.style.display = "block";
+        container.innerHTML = "";
+
+        var orderedQs = state.examOrderIndices.map(function (idx) { return qs[idx]; });
+
+        if (state.examViewMode === "one") {
+          // Mapa neutro de preguntas
+          var mapCard = document.createElement("div");
+          mapCard.className = "student-map-card";
+          mapCard.innerHTML =
+            '<div style="font-size:0.82rem; font-weight:700; color:var(--slate-700);">' +
+            "Mapa de preguntas (azul = respondida):" +
+            "</div>";
+
+          var mapGrid = document.createElement("div");
+          mapGrid.className = "student-map-grid";
+          for (var m = 0; m < orderedQs.length; m++) {
+            (function (idx, qItem) {
+              var cell = document.createElement("button");
+              cell.type = "button";
+              cell.className = "s-map-btn";
+              var ans = state.examAnswers[qItem.id];
+              if (ans !== undefined && String(ans).trim() !== "") {
+                cell.className += " selected-cell";
+              }
+              if (idx === state.examOneIndex) {
+                cell.className += " current-cell";
+              }
+              cell.textContent = String(idx + 1);
+              cell.addEventListener("click", function () {
+                state.examOneIndex = idx;
+                renderStudentExam();
+              });
+              mapGrid.appendChild(cell);
+            })(m, orderedQs[m]);
+          }
+          mapCard.appendChild(mapGrid);
+          container.appendChild(mapCard);
+
+          var currentQ = orderedQs[state.examOneIndex];
+          container.appendChild(renderStudentQuestionCard(currentQ, state.examOneIndex, orderedQs.length));
+
+          var navBar = document.createElement("div");
+          navBar.className = "btn-row";
+          navBar.style.justifyContent = "space-between";
+          navBar.style.marginTop = "14px";
+
+          var btnPrev = document.createElement("button");
+          btnPrev.type = "button";
+          btnPrev.className = "btn";
+          btnPrev.textContent = "← Anterior";
+          btnPrev.disabled = state.examOneIndex === 0;
+          btnPrev.addEventListener("click", function () {
+            if (state.examOneIndex > 0) {
+              state.examOneIndex--;
+              renderStudentExam();
+            }
+          });
+
+          var btnFinish = document.createElement("button");
+          btnFinish.type = "button";
+          btnFinish.className = "btn btn-emerald";
+          btnFinish.textContent = "Finalizar y Enviar Evaluación";
+          btnFinish.addEventListener("click", submitStudentEvaluation);
+
+          var btnNext = document.createElement("button");
+          btnNext.type = "button";
+          btnNext.className = "btn btn-primary";
+          btnNext.textContent = "Siguiente →";
+          btnNext.disabled = state.examOneIndex >= orderedQs.length - 1;
+          btnNext.addEventListener("click", function () {
+            if (state.examOneIndex < orderedQs.length - 1) {
+              state.examOneIndex++;
+              renderStudentExam();
+            }
+          });
+
+          navBar.appendChild(btnPrev);
+          navBar.appendChild(btnFinish);
+          navBar.appendChild(btnNext);
+          container.appendChild(navBar);
+        } else {
+          for (var j = 0; j < orderedQs.length; j++) {
+            container.appendChild(renderStudentQuestionCard(orderedQs[j], j, orderedQs.length));
+          }
+
+          var footerCard = document.createElement("div");
+          footerCard.className = "card";
+          footerCard.style.textAlign = "center";
+          footerCard.innerHTML =
+            '<p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:14px;">' +
+            "Has respondido <strong>" + answeredCount + " de " + total + "</strong> reactivos. Verifica tus respuestas antes de enviar." +
+            "</p>";
+
+          var btnSendBottom = document.createElement("button");
+          btnSendBottom.type = "button";
+          btnSendBottom.className = "btn btn-emerald";
+          btnSendBottom.textContent = "Finalizar y Enviar Evaluación";
+          btnSendBottom.addEventListener("click", submitStudentEvaluation);
+
+          footerCard.appendChild(btnSendBottom);
+          container.appendChild(footerCard);
+        }
+      }
+
+      function renderStudentQuestionCard(qObj, idx, total) {
+        var card = document.createElement("article");
+        card.className = "q-card";
+
+        var currentAns = state.examAnswers[qObj.id];
+        var hasAns = currentAns !== undefined && String(currentAns).trim() !== "";
+
+        var typeNames = {
+          multiple: "Selección Simple",
+          true_false: "Verdadero o Falso",
+          completion: "Completación"
+        };
+
+        var top = document.createElement("div");
+        top.className = "q-card-top";
+        top.innerHTML =
+          '<div class="btn-row" style="gap:6px;">' +
+          '<span class="q-num-badge">Reactivo ' + (idx + 1) + " de " + total + "</span>" +
+          '<span class="badge badge-slate">' + (typeNames[qObj.type] || "Pregunta") + "</span>" +
+          "</div>" +
+          '<span class="q-state-pill ' + (hasAns ? "marked" : "") + '">' +
+          (hasAns ? "Respondida" : "Pendiente") +
+          "</span>";
+        card.appendChild(top);
+
+        var stem = document.createElement("h3");
+        stem.className = "q-stem";
+        stem.textContent = qObj.prompt;
+        card.appendChild(stem);
+
+        if (qObj.type === "true_false") {
+          var tfWrap = document.createElement("div");
+          tfWrap.className = "tf-grid";
+
+          ["Verdadero", "Falso"].forEach(function (val) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tf-btn" + (currentAns === val ? " chosen" : "");
+            btn.textContent = (val === "Verdadero" ? "○ Verdadero" : "○ Falso");
+            if (currentAns === val) {
+              btn.textContent = "● " + val;
+            }
+            btn.addEventListener("click", function () {
+              state.examAnswers[qObj.id] = val;
+              renderStudentExam();
+            });
+            tfWrap.appendChild(btn);
+          });
+          card.appendChild(tfWrap);
+
+        } else if (qObj.type === "completion") {
+          var compBox = document.createElement("div");
+          compBox.className = "completion-box";
+
+          var input = document.createElement("input");
+          input.type = "text";
+          input.className = "input";
+          input.placeholder = "Escribe aquí la palabra o término clave que completa el enunciado...";
+          input.value = currentAns || "";
+          input.addEventListener("input", function (e) {
+            state.examAnswers[qObj.id] = e.target.value;
+            // Actualizar estado visual sin perder foco del input
+            var pill = card.querySelector(".q-state-pill");
+            var filled = e.target.value.trim() !== "";
+            pill.className = "q-state-pill" + (filled ? " marked" : "");
+            pill.textContent = filled ? "Respondida" : "Pendiente";
+            updateTopProgressOnly();
+          });
+
+          var hint = document.createElement("div");
+          hint.className = "completion-hint";
+          hint.textContent = qObj.hint
+            ? "Pista: " + qObj.hint
+            : "Escribe la respuesta con claridad (no distingue entre mayúsculas, minúsculas o tildes).";
+
+          compBox.appendChild(input);
+          compBox.appendChild(hint);
+          card.appendChild(compBox);
+
+        } else {
+          // Selección Simple (4 opciones)
+          var opts = state.examOptionsMap[qObj.id] || qObj.options || [qObj.correctAnswer];
+          var letters = ["A", "B", "C", "D"];
+          var stack = document.createElement("div");
+          stack.className = "opt-stack";
+
+          for (var i = 0; i < opts.length; i++) {
+            (function (optText, optIdx) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "s-opt-btn" + (currentAns === optText ? " chosen" : "");
+              btn.addEventListener("click", function () {
+                state.examAnswers[qObj.id] = optText;
+                renderStudentExam();
+              });
+
+              var lSpan = document.createElement("span");
+              lSpan.className = "s-opt-letter";
+              lSpan.textContent = letters[optIdx] || String(optIdx + 1);
+
+              var tSpan = document.createElement("span");
+              tSpan.textContent = optText;
+
+              btn.appendChild(lSpan);
+              btn.appendChild(tSpan);
+              stack.appendChild(btn);
+            })(opts[i], i);
+          }
+          card.appendChild(stack);
+        }
+
+        return card;
+      }
+
+      function updateTopProgressOnly() {
+        var qs = state.activeEval.questions;
+        var total = qs.length;
+        var count = 0;
+        for (var i = 0; i < total; i++) {
+          var v = state.examAnswers[qs[i].id];
+          if (v !== undefined && String(v).trim() !== "") count++;
+        }
+        var pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        document.getElementById("stu-exam-progress-text").textContent = "Respondidas: " + count + " de " + total;
+        document.getElementById("stu-exam-progress-fill").style.width = pct + "%";
+      }
+
+      function evaluateQuestionAnswer(qObj, studentRawAns) {
+        var ans = String(studentRawAns || "").trim();
+        if (!ans) return false;
+
+        if (qObj.type === "completion") {
+          var normStu = normalizeText(ans);
+          var normCorrect = normalizeText(qObj.correctAnswer);
+          if (normStu === normCorrect) return true;
+
+          // Verificar palabras clave aceptadas (eliminando artículos comunes)
+          var keywords = Array.isArray(qObj.keywords) && qObj.keywords.length > 0
+            ? qObj.keywords
+            : normCorrect.split(" ").filter(function (w) { return w.length >= 4; });
+
+          if (keywords.length > 0) {
+            var matched = 0;
+            for (var i = 0; i < keywords.length; i++) {
+              if (normStu.indexOf(normalizeText(keywords[i])) !== -1) {
+                matched++;
+              }
+            }
+            if (matched === keywords.length || (normCorrect.indexOf(normStu) !== -1 && normStu.length >= 4)) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        return normalizeText(ans) === normalizeText(qObj.correctAnswer);
+      }
+
+      function submitStudentEvaluation() {
+        var ev = state.activeEval;
+        var qs = ev.questions;
+        var answeredAny = false;
+
+        for (var k = 0; k < qs.length; k++) {
+          var v = state.examAnswers[qs[k].id];
+          if (v !== undefined && String(v).trim() !== "") {
+            answeredAny = true;
+            break;
+          }
+        }
+
+        if (!answeredAny) {
+          showToast("Debes responder al menos un reactivo antes de entregar la evaluación.", "alert-error");
+          return;
+        }
+
+        // Detener cronómetro silencioso y calcular resultados exclusivamente para el docente
+        stopSilentTimer();
+
+        var correctCount = 0;
+        var detailedAnswers = [];
+
+        for (var i = 0; i < qs.length; i++) {
+          var q = qs[i];
+          var stuAns = state.examAnswers[q.id] || "";
+          var isOk = evaluateQuestionAnswer(q, stuAns);
+          if (isOk) correctCount++;
+
+          detailedAnswers.push({
+            id: q.id,
+            type: q.type,
+            prompt: q.prompt,
+            studentAnswer: stuAns || "(Sin responder)",
+            correctAnswer: q.correctAnswer,
+            isCorrect: isOk
+          });
+        }
+
+        var totalCount = qs.length;
+        var percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+        var score20 = totalCount > 0 ? Number(((correctCount / totalCount) * 20).toFixed(2)) : 0;
+        var u = state.session.user;
+
+        var modeStr =
+          (state.examOrderMode === "shuffled" ? "Aleatorio" : "Original") +
+          " / " +
+          (state.examViewMode === "one" ? "Una por Una" : "Lista");
+
+        var submissionRecord = {
+          id: "SUB-" + Date.now(),
+          evaluationId: ev.id,
+          evaluationTitle: ev.title,
+          subject: ev.subject,
+          teacherEmail: ev.teacherEmail,
+          studentId: u.id,
+          studentName: u.fullName,
+          studentCedula: u.cedula,
+          studentGrade: u.gradeSection,
+          studentGmail: u.gmail,
+          answers: detailedAnswers,
+          score20: score20,
+          percentage: percentage,
+          correctCount: correctCount,
+          totalCount: totalCount,
+          durationSeconds: state.silentElapsedSec,
+          mode: modeStr,
+          submittedAt: nowFormatted()
+        };
+
+        state.submissions.unshift(submissionRecord);
+        saveCollection(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+
+        state.examSubmitted = true;
+        hideToast();
+        document.getElementById("stu-receipt-msg").textContent =
+          "La evaluación \"" + ev.title + "\" (" + ev.subject + ") fue registrada a nombre de " +
+          u.fullName + " (" + u.gmail + ") y enviada a " + ev.teacherName + ".";
+        renderStudentExam();
+      }
+
+      /* =====================================================================
+         8. PORTAL EXCLUSIVO DEL DOCENTE
+         ===================================================================== */
+      function initTeacherPortal() {
+        var t = state.session.user;
+        document.getElementById("t-profile-specialty").textContent = "Profesor de " + t.subject;
+        document.getElementById("t-profile-heading").textContent =
+          t.fullName + " — Profesor de " + t.subject + " | " + t.email;
+
+        // Preseleccionar la materia del docente en el generador
+        var genSubj = document.getElementById("gen-subject");
+        var foundOpt = false;
+        for (var i = 0; i < genSubj.options.length; i++) {
+          if (genSubj.options[i].value === t.subject) {
+            genSubj.value = t.subject;
+            foundOpt = true;
+            break;
+          }
+        }
+        if (!foundOpt) {
+          var customOpt = document.createElement("option");
+          customOpt.value = t.subject;
+          customOpt.textContent = t.subject;
+          genSubj.appendChild(customOpt);
+          genSubj.value = t.subject;
+        }
+
+        updateTeacherCounters();
+        switchTeacherPanel("create");
+      }
+
+      function updateTeacherCounters() {
+        document.getElementById("t-count-evals").textContent = String(state.evaluations.length);
+        document.getElementById("t-count-subs").textContent = String(state.submissions.length);
+      }
+
+      function switchTeacherPanel(panelName) {
+        var panels = ["create", "evals", "results", "users"];
+        for (var i = 0; i < panels.length; i++) {
+          var p = panels[i];
+          document.getElementById("tpanel-" + p).style.display = p === panelName ? "block" : "none";
+          document.getElementById("ttab-" + p).className = "t-tab-btn" + (p === panelName ? " active" : "");
+        }
+
+        if (panelName === "evals") {
+          renderTeacherEvaluationsList();
+        } else if (panelName === "results") {
+          populateResultsFilters();
+          renderTeacherResultsTable();
+        } else if (panelName === "users") {
+          renderUsersDirectory();
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         8A. GENERADOR MULTIMODAL DE EVALUACIONES (CUALQUIER MATERIA)
+         --------------------------------------------------------------------- */
+      function extractPairsFromRawContent(rawText) {
+        var cleaned = rawText
+          .replace(/\r\n/g, "\n")
+          .replace(/Page \d+ of \d+/gi, "\n");
+
+        // 1. Intentar JSON directo
+        try {
+          var parsedJson = JSON.parse(cleaned.trim());
+          if (Array.isArray(parsedJson) && parsedJson.length > 0 && parsedJson[0].prompt && parsedJson[0].correctAnswer) {
+            return parsedJson.map(function (item) {
+              return {
+                prompt: String(item.prompt).trim(),
+                answer: String(item.correctAnswer).trim(),
+                options: Array.isArray(item.options) ? item.options : null
+              };
+            });
+          }
+        } catch (e) {}
+
+        var pairs = [];
+
+        // 2. Patrón numerado: "1. ¿Pregunta? Respuesta." o "1) Enunciado: Respuesta"
+        var numRegex = /(?:^|\n)\s*(\d+)[\.\)\-]\s+([\s\S]*?)(?=(?:\n\s*\d+[\.\)\-]\s+)|$)/g;
+        var match;
+        while ((match = numRegex.exec(cleaned)) !== null) {
+          var block = match[2].replace(/\s+/g, " ").trim();
+          if (!block) continue;
+
+          var qPart = "";
+          var aPart = "";
+          var qIdx = block.indexOf("?");
+          if (qIdx !== -1 && qIdx < block.length - 2) {
+            qPart = block.slice(0, qIdx + 1).trim();
+            aPart = block.slice(qIdx + 1).trim();
+          } else {
+            var colonIdx = block.indexOf(":");
+            if (colonIdx > 3 && colonIdx < block.length - 2) {
+              qPart = block.slice(0, colonIdx).trim();
+              aPart = block.slice(colonIdx + 1).trim();
+            }
+          }
+
+          if (qPart && aPart) {
+            pairs.push({ prompt: qPart, answer: aPart });
+          }
+        }
+
+        // 3. Si no había numeración, buscar líneas con formato "Concepto / Pregunta: Definición / Respuesta"
+        if (pairs.length === 0) {
+          var lines = cleaned.split("\n");
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (line.length < 8) continue;
+
+            var qMark = line.indexOf("?");
+            if (qMark !== -1 && qMark < line.length - 2) {
+              pairs.push({
+                prompt: line.slice(0, qMark + 1).trim(),
+                answer: line.slice(qMark + 1).trim()
+              });
+              continue;
+            }
+
+            var cIdx = line.indexOf(":");
+            if (cIdx > 2 && cIdx < line.length - 3) {
+              var concept = line.slice(0, cIdx).replace(/^[\-\*\•\d\.\)]+\s*/, "").trim();
+              var def = line.slice(cIdx + 1).trim();
+              if (concept && def) {
+                pairs.push({
+                  prompt: concept,
+                  answer: def,
+                  isConceptPair: true
+                });
+              }
+            }
+          }
+        }
+
+        return pairs;
+      }
+
+      function buildStructuredQuestions(pairs, formatType) {
+        var result = [];
+        var allAnswers = pairs.map(function (p) { return p.answer; });
+
+        for (var i = 0; i < pairs.length; i++) {
+          var item = pairs[i];
+          var targetType = formatType;
+          if (formatType === "mixed") {
+            var cycle = ["multiple", "true_false", "completion"];
+            targetType = cycle[i % 3];
+          }
+
+          var qId = i + 1;
+
+          if (targetType === "true_false") {
+            // Alternar deterministamente afirmaciones Verdaderas y Falsas
+            var makeTrue = (i % 2 === 0) || pairs.length < 2;
+            var shownAnswer = item.answer;
+            if (!makeTrue) {
+              var wrongIdx = (i + 1) % pairs.length;
+              shownAnswer = pairs[wrongIdx].answer;
+              if (normalizeText(shownAnswer) === normalizeText(item.answer)) {
+                makeTrue = true;
+              }
+            }
+
+            var stemText = item.isConceptPair
+              ? "Afirmación sobre " + item.prompt + ": " + shownAnswer
+              : item.prompt + " → Respuesta propuesta: " + shownAnswer;
+
+            result.push({
+              id: qId,
+              type: "true_false",
+              prompt: stemText,
+              correctAnswer: makeTrue ? "Verdadero" : "Falso"
+            });
+
+          } else if (targetType === "completion") {
+            var compPrompt = "";
+            var targetAns = "";
+
+            if (item.isConceptPair) {
+              compPrompt = "Complete el concepto correspondiente a la siguiente definición: ________ — " + item.answer;
+              targetAns = item.prompt;
+            } else {
+              // Extraer núcleo de la respuesta (antes de dos puntos o coma explicativa si es larga)
+              var cleanAns = item.answer.replace(/\.$/, "").trim();
+              var splitColon = cleanAns.split(":")[0].trim();
+              var splitComma = splitColon.split(",")[0].trim();
+              targetAns = (splitComma.length >= 3 && splitComma.length <= 45) ? splitComma : cleanAns;
+              compPrompt = item.prompt + " → Complete: ________";
+            }
+
+            var kw = normalizeText(targetAns).split(" ").filter(function (w) { return w.length >= 4; });
+
+            result.push({
+              id: qId,
+              type: "completion",
+              prompt: compPrompt,
+              correctAnswer: targetAns,
+              keywords: kw,
+              hint: "Longitud aproximada: " + targetAns.length + " caracteres (" + targetAns.split(/\s+/).length + " palabra/s)."
+            });
+
+          } else {
+            // Selección Simple (4 opciones)
+            var promptFinal = item.isConceptPair
+              ? "¿Qué definición corresponde correctamente al concepto de \"" + item.prompt + "\"?"
+              : item.prompt;
+
+            var opts = [];
+            if (Array.isArray(item.options) && item.options.length >= 4) {
+              opts = item.options.slice(0, 4);
+            } else {
+              var seen = {};
+              seen[normalizeText(item.answer)] = true;
+              opts.push(item.answer);
+
+              for (var step = 1; step < allAnswers.length && opts.length < 4; step++) {
+                var cand = allAnswers[(i + step * 2) % allAnswers.length];
+                var normCand = normalizeText(cand);
+                if (!seen[normCand]) {
+                  seen[normCand] = true;
+                  opts.push(cand);
+                }
+              }
+
+              var fallbacks = [
+                "Ninguna de las opciones anteriores corresponde al enunciado.",
+                "Es un proceso inverso al descrito en el contenido de la clase.",
+                "Corresponde a una clasificación diferente dentro de esta unidad."
+              ];
+              var fIdx = 0;
+              while (opts.length < 4) {
+                opts.push(fallbacks[fIdx % fallbacks.length]);
+                fIdx++;
+              }
+            }
+
+            result.push({
+              id: qId,
+              type: "multiple",
+              prompt: promptFinal,
+              correctAnswer: item.answer,
+              options: opts
+            });
+          }
+        }
+
+        return result;
+      }
+
+      function renderDraftPreviewList() {
+        var section = document.getElementById("gen-preview-section");
+        var list = document.getElementById("gen-preview-list");
+        document.getElementById("gen-preview-count").textContent = String(state.draftQuestions.length);
+
+        if (state.draftQuestions.length === 0) {
+          section.style.display = "none";
+          return;
+        }
+
+        section.style.display = "block";
+        list.innerHTML = "";
+
+        var typeLabels = {
+          multiple: "Selección Simple",
+          true_false: "Verdadero o Falso",
+          completion: "Completación"
+        };
+
+        for (var i = 0; i < state.draftQuestions.length; i++) {
+          (function (q, idx) {
+            var box = document.createElement("div");
+            box.className = "preview-item";
+
+            box.innerHTML =
+              '<div class="btn-row" style="justify-content:space-between; margin-bottom:8px;">' +
+              '<span class="badge badge-navy">Reactivo #' + (idx + 1) + " — " + (typeLabels[q.type] || q.type) + "</span>" +
+              "</div>";
+
+            var fieldPrompt = document.createElement("div");
+            fieldPrompt.className = "field";
+            fieldPrompt.style.marginBottom = "8px";
+            fieldPrompt.innerHTML = '<label class="label">Enunciado de la pregunta</label>';
+            var inpPrompt = document.createElement("input");
+            inpPrompt.type = "text";
+            inpPrompt.className = "input";
+            inpPrompt.value = q.prompt;
+            inpPrompt.addEventListener("input", function (e) {
+              state.draftQuestions[idx].prompt = e.target.value;
+            });
+            fieldPrompt.appendChild(inpPrompt);
+            box.appendChild(fieldPrompt);
+
+            var fieldAns = document.createElement("div");
+            fieldAns.className = "field";
+            fieldAns.innerHTML = '<label class="label" style="color:var(--emerald-600);">✓ Respuesta Correcta / Clave de Corrección</label>';
+
+            if (q.type === "true_false") {
+              var selTf = document.createElement("select");
+              selTf.className = "select";
+              selTf.innerHTML = '<option value="Verdadero">Verdadero</option><option value="Falso">Falso</option>';
+              selTf.value = q.correctAnswer;
+              selTf.addEventListener("change", function (e) {
+                state.draftQuestions[idx].correctAnswer = e.target.value;
+              });
+              fieldAns.appendChild(selTf);
+            } else {
+              var inpAns = document.createElement("input");
+              inpAns.type = "text";
+              inpAns.className = "input";
+              inpAns.value = q.correctAnswer;
+              inpAns.addEventListener("input", function (e) {
+                var oldAns = state.draftQuestions[idx].correctAnswer;
+                var newAns = e.target.value;
+                state.draftQuestions[idx].correctAnswer = newAns;
+                if (q.type === "multiple" && Array.isArray(state.draftQuestions[idx].options)) {
+                  var optPos = state.draftQuestions[idx].options.indexOf(oldAns);
+                  if (optPos !== -1) {
+                    state.draftQuestions[idx].options[optPos] = newAns;
+                  }
+                }
+                if (q.type === "completion") {
+                  state.draftQuestions[idx].keywords = normalizeText(newAns).split(" ").filter(function (w) { return w.length >= 4; });
+                }
+              });
+              fieldAns.appendChild(inpAns);
+            }
+
+            box.appendChild(fieldAns);
+            list.appendChild(box);
+          })(state.draftQuestions[i], i);
+        }
+      }
+
+      function handleClassFileUpload(file) {
+        if (!file) return;
+        var titleInp = document.getElementById("gen-title");
+        if (!titleInp.value.trim()) {
+          titleInp.value = file.name.replace(/\.[^/.]+$/, "");
+        }
+
+        var reader = new FileReader();
+        reader.onload = function (evt) {
+          var content = evt.target.result;
+          var extracted = "";
+
+          if (file.name.toLowerCase().endsWith(".pdf") || content instanceof ArrayBuffer) {
+            var bytes = new Uint8Array(content);
+            var raw = "";
+            for (var i = 0; i < bytes.length; i++) {
+              var c = bytes[i];
+              if ((c >= 32 && c <= 126) || c === 10 || c === 13 || c >= 160) {
+                raw += String.fromCharCode(c);
+              } else {
+                raw += " ";
+              }
+            }
+            var parens = raw.match(/\(([^()]{2,})\)/g) || [];
+            extracted = parens.map(function (p) { return p.slice(1, -1); }).join(" ").replace(/\s+/g, " ");
+            if (extracted.length < 40) extracted = raw;
+          } else {
+            extracted = String(content);
+          }
+
+          document.getElementById("gen-raw-text").value = extracted;
+          showToast("Archivo \"" + file.name + "\" leído. Selecciona el formato y pulsa 'Estructurar Vista Previa'.", "alert-info");
+        };
+
+        if (file.name.toLowerCase().endsWith(".pdf")) {
+          reader.readAsArrayBuffer(file);
+        } else {
+          reader.readAsText(file, "UTF-8");
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         8B. GESTIÓN DE MIS EVALUACIONES
+         --------------------------------------------------------------------- */
+      function renderTeacherEvaluationsList() {
+        var container = document.getElementById("t-evals-list");
+        container.innerHTML = "";
+
+        if (state.evaluations.length === 0) {
+          container.innerHTML = '<p style="color:var(--slate-500);">No hay evaluaciones registradas todavía.</p>';
+          return;
+        }
+
+        var typeLabels = {
+          multiple: "Selección Simple",
+          true_false: "Verdadero o Falso",
+          completion: "Completación",
+          mixed: "Mixto"
+        };
+
+        for (var i = 0; i < state.evaluations.length; i++) {
+          (function (ev) {
+            var isAct = ev.active !== false;
+            var card = document.createElement("div");
+            card.className = "preview-item";
+            card.style.display = "flex";
+            card.style.flexWrap = "wrap";
+            card.style.justifyContent = "space-between";
+            card.style.alignItems = "center";
+            card.style.gap = "12px";
+
+            card.innerHTML =
+              "<div>" +
+              '<div class="btn-row" style="gap:6px; margin-bottom:5px;">' +
+              '<span class="badge badge-navy">' + escapeHtml(ev.subject) + "</span>" +
+              '<span class="badge badge-slate">' + (typeLabels[ev.questionType] || ev.questionType) + "</span>" +
+              '<span class="badge ' + (isAct ? "badge-emerald" : "badge-amber") + '">' +
+              (isAct ? "Activa para estudiantes" : "Oculta / Pausada") +
+              "</span>" +
+              "</div>" +
+              '<div style="font-size:1rem; font-weight:800; color:var(--navy-900);">' + escapeHtml(ev.title) + "</div>" +
+              '<div style="font-size:0.8rem; color:var(--slate-600);">' +
+              "Creada por: " + escapeHtml(ev.teacherName) + " (" + escapeHtml(ev.teacherEmail) + ") • " +
+              ev.questions.length + " preguntas • " + escapeHtml(ev.createdAt) +
+              "</div>" +
+              "</div>";
+
+            var actions = document.createElement("div");
+            actions.className = "btn-row";
+
+            var btnToggle = document.createElement("button");
+            btnToggle.type = "button";
+            btnToggle.className = "btn btn-sm";
+            btnToggle.textContent = isAct ? "Pausar" : "Activar";
+            btnToggle.addEventListener("click", function () {
+              ev.active = !isAct;
+              saveCollection(STORAGE_KEYS.EVALUATIONS, state.evaluations);
+              renderTeacherEvaluationsList();
+            });
+
+            var btnKeys = document.createElement("button");
+            btnKeys.type = "button";
+            btnKeys.className = "btn btn-sm btn-primary";
+            btnKeys.textContent = "Ver Claves";
+            btnKeys.addEventListener("click", function () {
+              openEvaluationKeysModal(ev);
+            });
+
+            actions.appendChild(btnToggle);
+            actions.appendChild(btnKeys);
+
+            if (ev.id !== "EVAL-ASTRO-62") {
+              var btnDel = document.createElement("button");
+              btnDel.type = "button";
+              btnDel.className = "btn btn-sm btn-rose";
+              btnDel.textContent = "Eliminar";
+              btnDel.addEventListener("click", function () {
+                state.evaluations = state.evaluations.filter(function (item) { return item.id !== ev.id; });
+                saveCollection(STORAGE_KEYS.EVALUATIONS, state.evaluations);
+                updateTeacherCounters();
+                renderTeacherEvaluationsList();
+                showToast("Evaluación eliminada.", "alert-info");
+              });
+              actions.appendChild(btnDel);
+            }
+
+            card.appendChild(actions);
+            container.appendChild(card);
+          })(state.evaluations[i]);
+        }
+      }
+
+      function openEvaluationKeysModal(ev) {
+        document.getElementById("audit-modal-title").textContent = "Claves Oficiales — " + ev.title;
+        document.getElementById("audit-modal-sub").textContent =
+          "Materia: " + ev.subject + " | Docente: " + ev.teacherName + " | Total: " + ev.questions.length + " reactivos";
+        document.getElementById("audit-modal-kpis").innerHTML = "";
+
+        var body = document.getElementById("audit-modal-body");
+        body.innerHTML = "";
+        for (var i = 0; i < ev.questions.length; i++) {
+          var q = ev.questions[i];
+          var div = document.createElement("div");
+          div.className = "audit-row ok";
+          div.innerHTML =
+            '<div style="font-weight:800; color:var(--slate-900); margin-bottom:4px;">' +
+            "#" + (i + 1) + ". " + escapeHtml(q.prompt) +
+            "</div>" +
+            '<div style="color:var(--emerald-600); font-weight:700;">' +
+            "✓ Respuesta Oficial: " + escapeHtml(q.correctAnswer) +
+            "</div>";
+          body.appendChild(div);
+        }
+        document.getElementById("audit-modal").classList.add("open");
+      }
+
+      /* ---------------------------------------------------------------------
+         8C. BASE DE DATOS DE RESULTADOS Y AUDITORÍA DOCENTE
+         --------------------------------------------------------------------- */
+      function populateResultsFilters() {
+        var subjSel = document.getElementById("res-filter-subject");
+        var evalSel = document.getElementById("res-filter-eval");
+
+        var subjs = {};
+        var evals = {};
+        for (var i = 0; i < state.submissions.length; i++) {
+          subjs[state.submissions[i].subject] = true;
+          evals[state.submissions[i].evaluationId] = state.submissions[i].evaluationTitle;
+        }
+
+        subjSel.innerHTML = '<option value="all">Todas las materias</option>';
+        Object.keys(subjs).sort().forEach(function (s) {
+          var o = document.createElement("option");
+          o.value = s;
+          o.textContent = s;
+          subjSel.appendChild(o);
+        });
+
+        evalSel.innerHTML = '<option value="all">Todas las evaluaciones</option>';
+        Object.keys(evals).forEach(function (id) {
+          var o = document.createElement("option");
+          o.value = id;
+          o.textContent = evals[id];
+          evalSel.appendChild(o);
+        });
+      }
+
+      function renderTeacherResultsTable() {
+        var query = document.getElementById("res-search").value.toLowerCase().trim();
+        var subjFilter = document.getElementById("res-filter-subject").value;
+        var evalFilter = document.getElementById("res-filter-eval").value;
+
+        var filtered = state.submissions.filter(function (s) {
+          var okSubj = subjFilter === "all" || s.subject === subjFilter;
+          var okEval = evalFilter === "all" || s.evaluationId === evalFilter;
+          var hay = (s.studentName + " " + s.studentGmail + " " + s.studentCedula + " " + s.studentGrade).toLowerCase();
+          var okQ = !query || hay.indexOf(query) !== -1;
+          return okSubj && okEval && okQ;
+        });
+
+        // KPIs calculados sobre la vista filtrada
+        var count = filtered.length;
+        document.getElementById("kpi-total-subs").textContent = String(count);
+
+        if (count === 0) {
+          document.getElementById("kpi-avg-score").textContent = "0.00 / 20";
+          document.getElementById("kpi-avg-pct").textContent = "0% de rendimiento medio";
+          document.getElementById("kpi-pass-rate").textContent = "0%";
+          document.getElementById("kpi-avg-time").textContent = "00:00";
+        } else {
+          var sumS = 0, sumP = 0, passN = 0, sumT = 0;
+          for (var i = 0; i < count; i++) {
+            sumS += Number(filtered[i].score20 || 0);
+            sumP += Number(filtered[i].percentage || 0);
+            if (Number(filtered[i].score20 || 0) >= 10) passN++;
+            sumT += Number(filtered[i].durationSeconds || 0);
+          }
+          document.getElementById("kpi-avg-score").textContent = (sumS / count).toFixed(2) + " / 20";
+          document.getElementById("kpi-avg-pct").textContent = Math.round(sumP / count) + "% de rendimiento medio";
+          document.getElementById("kpi-pass-rate").textContent = Math.round((passN / count) * 100) + "%";
+          document.getElementById("kpi-avg-time").textContent = formatDuration(Math.round(sumT / count));
+        }
+
+        var tbody = document.getElementById("t-results-tbody");
+        tbody.innerHTML = "";
+
+        if (count === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="10" style="text-align:center; padding:26px; color:var(--slate-500);">' +
+            "No hay entregas registradas que coincidan con los filtros seleccionados." +
+            "</td></tr>";
+          return;
+        }
+
+        for (var j = 0; j < filtered.length; j++) {
+          (function (sub) {
+            var tr = document.createElement("tr");
+            var isPass = Number(sub.score20) >= 10;
+
+            tr.innerHTML =
+              "<td><strong>" + escapeHtml(sub.studentName) + "</strong></td>" +
+              "<td>" + escapeHtml(sub.studentGmail) + "</td>" +
+              "<td>" + escapeHtml(sub.studentCedula) + "</td>" +
+              "<td>" + escapeHtml(sub.studentGrade) + "</td>" +
+              "<td><strong>" + escapeHtml(sub.evaluationTitle) + '</strong><br/><span class="badge badge-navy">' + escapeHtml(sub.subject) + "</span></td>" +
+              '<td><span class="badge ' + (isPass ? "badge-emerald" : "badge-amber") + '">' + Number(sub.score20).toFixed(2) + " / 20</span></td>" +
+              "<td><strong>" + sub.percentage + "%</strong> (" + sub.correctCount + "/" + sub.totalCount + ")</td>" +
+              "<td><strong>" + formatDuration(sub.durationSeconds) + "</strong></td>" +
+              "<td>" + escapeHtml(sub.submittedAt) + "</td>";
+
+            var tdAct = document.createElement("td");
+            var rowBtns = document.createElement("div");
+            rowBtns.className = "btn-row";
+            rowBtns.style.gap = "5px";
+
+            var btnAud = document.createElement("button");
+            btnAud.type = "button";
+            btnAud.className = "btn btn-sm btn-primary";
+            btnAud.textContent = "Ver Auditoría";
+            btnAud.addEventListener("click", function () {
+              openSubmissionAuditModal(sub);
+            });
+
+            var btnDel = document.createElement("button");
+            btnDel.type = "button";
+            btnDel.className = "btn btn-sm btn-rose";
+            btnDel.textContent = "✕";
+            btnDel.title = "Eliminar entrega";
+            btnDel.addEventListener("click", function () {
+              state.submissions = state.submissions.filter(function (x) { return x.id !== sub.id; });
+              saveCollection(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+              updateTeacherCounters();
+              renderTeacherResultsTable();
+            });
+
+            rowBtns.appendChild(btnAud);
+            rowBtns.appendChild(btnDel);
+            tdAct.appendChild(rowBtns);
+            tr.appendChild(tdAct);
+            tbody.appendChild(tr);
+          })(filtered[j]);
+        }
+      }
+
+      function openSubmissionAuditModal(sub) {
+        document.getElementById("audit-modal-title").textContent = "Auditoría — " + sub.studentName;
+        document.getElementById("audit-modal-sub").textContent =
+          "Gmail: " + sub.studentGmail + " | Cédula: " + sub.studentCedula +
+          " | Sección: " + sub.studentGrade + " | Evaluación: " + sub.evaluationTitle + " (" + sub.subject + ")";
+
+        document.getElementById("audit-modal-kpis").innerHTML =
+          '<div class="kpi-box"><div class="kpi-label">Calificación Final</div><div class="kpi-val">' +
+          Number(sub.score20).toFixed(2) + " / 20 pts</div></div>" +
+          '<div class="kpi-box"><div class="kpi-label">Porcentaje</div><div class="kpi-val">' +
+          sub.percentage + "%</div></div>" +
+          '<div class="kpi-box"><div class="kpi-label">Aciertos</div><div class="kpi-val">' +
+          sub.correctCount + " de " + sub.totalCount + "</div></div>" +
+          '<div class="kpi-box"><div class="kpi-label">Tiempo Empleado</div><div class="kpi-val">' +
+          formatDuration(sub.durationSeconds) + "</div></div>";
+
+        var body = document.getElementById("audit-modal-body");
+        body.innerHTML = "";
+        var list = sub.answers || [];
+        for (var i = 0; i < list.length; i++) {
+          var a = list[i];
+          var div = document.createElement("div");
+          div.className = "audit-row " + (a.isCorrect ? "ok" : "err");
+          div.innerHTML =
+            '<div style="font-weight:800; color:var(--slate-900); margin-bottom:4px;">' +
+            "#" + (i + 1) + ". " + escapeHtml(a.prompt) +
+            "</div>" +
+            '<div style="color:' + (a.isCorrect ? "var(--emerald-600)" : "var(--rose-600)") + '; font-weight:700;">' +
+            (a.isCorrect ? "✓ Respuesta del estudiante: " : "✕ Respuesta del estudiante: ") +
+            escapeHtml(a.studentAnswer) +
+            "</div>" +
+            '<div style="color:var(--slate-700); margin-top:2px;">' +
+            "<strong>Respuesta oficial:</strong> " + escapeHtml(a.correctAnswer) +
+            "</div>";
+          body.appendChild(div);
+        }
+
+        document.getElementById("audit-modal").classList.add("open");
+      }
+
+      function exportResultsToCSV() {
+        if (state.submissions.length === 0) {
+          showToast("No hay entregas registradas para exportar.", "alert-error");
+          return;
+        }
+        var headers = [
+          "Estudiante", "Gmail", "Cedula", "Anio_Seccion",
+          "Evaluacion", "Materia", "Docente_Email",
+          "Nota_Sobre_20", "Porcentaje", "Aciertos", "Total_Reactivos",
+          "Tiempo_Empleado", "Segundos", "Modalidad", "Fecha_Entrega"
+        ];
+        var rows = [headers.join(";")];
+
+        for (var i = 0; i < state.submissions.length; i++) {
+          var s = state.submissions[i];
+          rows.push([
+            '"' + String(s.studentName).replace(/"/g, '""') + '"',
+            '"' + String(s.studentGmail).replace(/"/g, '""') + '"',
+            '"' + String(s.studentCedula).replace(/"/g, '""') + '"',
+            '"' + String(s.studentGrade).replace(/"/g, '""') + '"',
+            '"' + String(s.evaluationTitle).replace(/"/g, '""') + '"',
+            '"' + String(s.subject).replace(/"/g, '""') + '"',
+            '"' + String(s.teacherEmail).replace(/"/g, '""') + '"',
+            String(Number(s.score20).toFixed(2)).replace(".", ","),
+            s.percentage + "%",
+            s.correctCount,
+            s.totalCount,
+            formatDuration(s.durationSeconds),
+            s.durationSeconds,
+            '"' + String(s.mode).replace(/"/g, '""') + '"',
+            '"' + String(s.submittedAt).replace(/"/g, '""') + '"'
+          ].join(";"));
+        }
+
+        var blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "JGM_Evaluation_Resultados_" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* ---------------------------------------------------------------------
+         8D. DIRECTORIO DE USUARIOS
+         --------------------------------------------------------------------- */
+      function renderUsersDirectory() {
+        document.getElementById("dir-teachers-count").textContent = String(state.teachers.length);
+        document.getElementById("dir-students-count").textContent = String(state.students.length);
+
+        var tBody = document.getElementById("dir-teachers-tbody");
+        tBody.innerHTML = "";
+        for (var i = 0; i < state.teachers.length; i++) {
+          var t = state.teachers[i];
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + escapeHtml(t.fullName) + "</strong></td>" +
+            '<td><span class="badge badge-navy">Profesor de ' + escapeHtml(t.subject) + "</span></td>" +
+            "<td>" + escapeHtml(t.email) + "</td>" +
+            "<td>" + escapeHtml(t.createdAt || "—") + "</td>";
+          tBody.appendChild(tr);
+        }
+
+        var sBody = document.getElementById("dir-students-tbody");
+        sBody.innerHTML = "";
+        if (state.students.length === 0) {
+          sBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px; color:var(--slate-500);">Aún no hay estudiantes registrados.</td></tr>';
+        } else {
+          for (var j = 0; j < state.students.length; j++) {
+            var s = state.students[j];
+            var trS = document.createElement("tr");
+            trS.innerHTML =
+              "<td><strong>" + escapeHtml(s.fullName) + "</strong></td>" +
+              "<td>" + escapeHtml(s.cedula) + "</td>" +
+              "<td>" + escapeHtml(s.gradeSection) + "</td>" +
+              "<td>" + escapeHtml(s.gmail) + "</td>" +
+              "<td>" + escapeHtml(s.createdAt || "—") + "</td>";
+            sBody.appendChild(trS);
+          }
+        }
+      }
+
+      /* =====================================================================
+         9. EVENTOS E INICIALIZACIÓN
+         ===================================================================== */
+      function initApp() {
+        bootstrapDatabase();
+        renderCurrentRoute();
+
+        document.getElementById("toast-close").addEventListener("click", hideToast);
+        document.getElementById("btn-global-logout").addEventListener("click", function () {
+          hideToast();
+          setSession(null, null);
+        });
+
+        // Selector de rol en pantalla de inicio
+        var cardStu = document.getElementById("card-role-student");
+        var cardTch = document.getElementById("card-role-teacher");
+        var boxStu = document.getElementById("auth-student-container");
+        var boxTch = document.getElementById("auth-teacher-container");
+
+        cardStu.addEventListener("click", function () {
+          cardStu.classList.add("active");
+          cardTch.classList.remove("active");
+          boxStu.style.display = "block";
+          boxTch.style.display = "none";
+          hideToast();
+        });
+
+        cardTch.addEventListener("click", function () {
+          cardTch.classList.add("active");
+          cardStu.classList.remove("active");
+          boxTch.style.display = "block";
+          boxStu.style.display = "none";
+          hideToast();
+        });
+
+        // Sub-pestañas Estudiante (Login / Registro Gmail)
+        document.getElementById("stab-login").addEventListener("click", function () {
+          document.getElementById("stab-login").className = "sub-tab-btn active";
+          document.getElementById("stab-register").className = "sub-tab-btn";
+          document.getElementById("sform-login-wrap").style.display = "block";
+          document.getElementById("sform-register-wrap").style.display = "none";
+        });
+
+        document.getElementById("stab-register").addEventListener("click", function () {
+          document.getElementById("stab-register").className = "sub-tab-btn active";
+          document.getElementById("stab-login").className = "sub-tab-btn";
+          document.getElementById("sform-register-wrap").style.display = "block";
+          document.getElementById("sform-login-wrap").style.display = "none";
+        });
+
+        // Registro Estudiante con validación estricta @gmail.com
+        document.getElementById("student-register-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fullName = document.getElementById("s-reg-name").value.trim();
+          var cedula = document.getElementById("s-reg-cedula").value.trim();
+          var gradeSection = document.getElementById("s-reg-grade").value.trim();
+          var gmail = document.getElementById("s-reg-gmail").value.trim().toLowerCase();
+          var pass1 = document.getElementById("s-reg-pass").value;
+          var pass2 = document.getElementById("s-reg-pass2").value;
+
+          if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(gmail)) {
+            showToast("Debes ingresar un correo electrónico válido que termine exactamente en @gmail.com.", "alert-error");
+            return;
+          }
+          if (pass1 !== pass2) {
+            showToast("Las contraseñas ingresadas no coinciden.", "alert-error");
+            return;
+          }
+          var exists = state.students.some(function (s) { return s.gmail === gmail; });
+          if (exists) {
+            showToast("Este correo Gmail ya está registrado. Inicia sesión en la pestaña 'Iniciar Sesión Estudiante'.", "alert-error");
+            return;
+          }
+
+          var newStudent = {
+            id: "STU-" + Date.now(),
+            fullName: fullName,
+            cedula: cedula,
+            gradeSection: gradeSection,
+            gmail: gmail,
+            password: pass1,
+            createdAt: nowFormatted()
+          };
+          state.students.push(newStudent);
+          saveCollection(STORAGE_KEYS.STUDENTS, state.students);
+          document.getElementById("student-register-form").reset();
+          hideToast();
+          setSession("student", newStudent);
+        });
+
+        // Login Estudiante
+        document.getElementById("student-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var gmail = document.getElementById("s-login-gmail").value.trim().toLowerCase();
+          var pass = document.getElementById("s-login-pass").value;
+
+          var found = null;
+          for (var i = 0; i < state.students.length; i++) {
+            if (state.students[i].gmail === gmail && state.students[i].password === pass) {
+              found = state.students[i];
+              break;
+            }
+          }
+          if (!found) {
+            showToast("Correo Gmail o contraseña incorrectos. Si aún no tienes cuenta, créala en la pestaña 'Crear Cuenta Estudiante'.", "alert-error");
+            return;
+          }
+          document.getElementById("student-login-form").reset();
+          hideToast();
+          setSession("student", found);
+        });
+
+        // Sub-pestañas Docente (Login / Registro)
+        document.getElementById("ttab-auth-login").addEventListener("click", function () {
+          document.getElementById("ttab-auth-login").className = "sub-tab-btn active";
+          document.getElementById("ttab-auth-register").className = "sub-tab-btn";
+          document.getElementById("tform-login-wrap").style.display = "block";
+          document.getElementById("tform-register-wrap").style.display = "none";
+        });
+
+        document.getElementById("ttab-auth-register").addEventListener("click", function () {
+          document.getElementById("ttab-auth-register").className = "sub-tab-btn active";
+          document.getElementById("ttab-auth-login").className = "sub-tab-btn";
+          document.getElementById("tform-register-wrap").style.display = "block";
+          document.getElementById("tform-login-wrap").style.display = "none";
+        });
+
+        document.getElementById("t-reg-subject").addEventListener("change", function (e) {
+          document.getElementById("t-reg-other-wrap").style.display = e.target.value === "Otra" ? "flex" : "none";
+        });
+
+        // Registro Docente
+        document.getElementById("teacher-register-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fullName = document.getElementById("t-reg-name").value.trim();
+          var email = document.getElementById("t-reg-email").value.trim().toLowerCase();
+          var subjSel = document.getElementById("t-reg-subject").value;
+          var otherSubj = document.getElementById("t-reg-other-subject").value.trim();
+          var pass1 = document.getElementById("t-reg-pass").value;
+          var pass2 = document.getElementById("t-reg-pass2").value;
+
+          var finalSubject = subjSel === "Otra" ? otherSubj : subjSel;
+          if (!finalSubject) {
+            showToast("Por favor especifica el nombre de tu asignatura.", "alert-error");
+            return;
+          }
+          if (pass1 !== pass2) {
+            showToast("Las contraseñas ingresadas no coinciden.", "alert-error");
+            return;
+          }
+          var exists = state.teachers.some(function (t) { return t.email === email; });
+          if (exists) {
+            showToast("Este correo electrónico ya está registrado como docente.", "alert-error");
+            return;
+          }
+
+          var newTeacher = {
+            id: "TCH-" + Date.now(),
+            fullName: fullName,
+            email: email,
+            password: pass1,
+            subject: finalSubject,
+            createdAt: nowFormatted()
+          };
+          state.teachers.push(newTeacher);
+          saveCollection(STORAGE_KEYS.TEACHERS, state.teachers);
+          document.getElementById("teacher-register-form").reset();
+          hideToast();
+          setSession("teacher", newTeacher);
+        });
+
+        // Login Docente
+        document.getElementById("teacher-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = document.getElementById("t-login-email").value.trim().toLowerCase();
+          var pass = document.getElementById("t-login-pass").value;
+
+          var found = null;
+          for (var i = 0; i < state.teachers.length; i++) {
+            if (state.teachers[i].email === email && state.teachers[i].password === pass) {
+              found = state.teachers[i];
+              break;
+            }
+          }
+          if (!found) {
+            showToast("Correo electrónico o contraseña docente incorrectos.", "alert-error");
+            return;
+          }
+          document.getElementById("teacher-login-form").reset();
+          hideToast();
+          setSession("teacher", found);
+        });
+
+        // Demo rápida Profesor
+        document.getElementById("btn-demo-teacher").addEventListener("click", function () {
+          var demo = state.teachers[0];
+          if (demo) {
+            hideToast();
+            setSession("teacher", demo);
+          }
+        });
+
+        // Eventos de la Vista Estudiante
+        document.getElementById("stu-subject-filter").addEventListener("change", renderStudentEvaluationsGrid);
+        document.getElementById("btn-stu-back-lobby").addEventListener("click", openStudentLobby);
+        document.getElementById("btn-receipt-to-lobby").addEventListener("click", openStudentLobby);
+
+        document.getElementById("btn-stu-order-orig").addEventListener("click", function () {
+          state.examOrderMode = "original";
+          buildExamOrderAndOptions();
+          renderStudentExam();
+        });
+        document.getElementById("btn-stu-order-rand").addEventListener("click", function () {
+          state.examOrderMode = "shuffled";
+          buildExamOrderAndOptions();
+          renderStudentExam();
+        });
+        document.getElementById("btn-stu-view-list").addEventListener("click", function () {
+          state.examViewMode = "list";
+          renderStudentExam();
+        });
+        document.getElementById("btn-stu-view-one").addEventListener("click", function () {
+          state.examViewMode = "one";
+          state.examOneIndex = 0;
+          renderStudentExam();
+        });
+        document.getElementById("btn-stu-finish-top").addEventListener("click", submitStudentEvaluation);
+
+        // Eventos de Navegación Docente
+        document.getElementById("ttab-create").addEventListener("click", function () { switchTeacherPanel("create"); });
+        document.getElementById("ttab-evals").addEventListener("click", function () { switchTeacherPanel("evals"); });
+        document.getElementById("ttab-results").addEventListener("click", function () { switchTeacherPanel("results"); });
+        document.getElementById("ttab-users").addEventListener("click", function () { switchTeacherPanel("users"); });
+
+        // Plantillas rápidas de clase en Generador Docente
+        document.getElementById("btn-sample-bio").addEventListener("click", function () {
+          document.getElementById("gen-title").value = "Evaluación de Biología — Estructura Celular y Genética";
+          document.getElementById("gen-subject").value = "Biología";
+          document.getElementById("gen-raw-text").value =
+            "1. ¿Qué orgánulo celular se encarga de producir energía en forma de ATP mediante la respiración celular? La mitocondria.\n" +
+            "2. ¿Qué molécula contiene la información genética hereditaria de los seres vivos? El ADN.\n" +
+            "3. ¿Cómo se llama el proceso mediante el cual las plantas convierten la luz solar en energía química? La fotosíntesis.\n" +
+            "4. ¿Cuál es la unidad estructural y funcional básica de todos los organismos vivos? La célula.\n" +
+            "5. ¿Qué tipo de división celular produce cuatro células hijas haploides para la reproducción sexual? La meiosis.";
+        });
+
+        document.getElementById("btn-sample-chem").addEventListener("click", function () {
+          document.getElementById("gen-title").value = "Evaluación de Química — Enlaces y Tabla Periódica";
+          document.getElementById("gen-subject").value = "Química";
+          document.getElementById("gen-raw-text").value =
+            "1. ¿Qué tipo de enlace químico se forma por la transferencia completa de electrones entre un metal y un no metal? Enlace iónico.\n" +
+            "2. ¿Qué partícula subatómica posee carga eléctrica positiva y se encuentra en el núcleo del átomo? El protón.\n" +
+            "3. ¿Cómo se denomina la medida de acidez o alcalinidad de una disolución acuosa? El pH.\n" +
+            "4. ¿Qué gas noble tiene número atómico 2 y es el segundo elemento más abundante del universo? El helio.\n" +
+            "5. ¿Cómo se llama el cambio de estado directo de sólido a gaseoso sin pasar por líquido? Sublimación.";
+        });
+
+        document.getElementById("btn-sample-elec").addEventListener("click", function () {
+          document.getElementById("gen-title").value = "Evaluación de Electrónica — Circuitos y Componentes";
+          document.getElementById("gen-subject").value = "Electrónica";
+          document.getElementById("gen-raw-text").value =
+            "1. ¿Qué ley establece que la intensidad de corriente eléctrica es directamente proporcional al voltaje e inversamente proporcional a la resistencia? La Ley de Ohm.\n" +
+            "2. ¿Qué componente electrónico semiconductor permite el paso de la corriente eléctrica en un solo sentido? El diodo.\n" +
+            "3. ¿Cuál es la unidad de medida de la resistencia eléctrica en el Sistema Internacional? El ohmio.\n" +
+            "4. ¿Qué componente pasivo almacena energía en forma de campo eléctrico entre dos placas conductoras? El capacitor.\n" +
+            "5. ¿Qué dispositivo semiconductor de tres terminales se utiliza para amplificar o conmutar señales electrónicas? El transistor.";
+        });
+
+        // Subida de archivo de clase
+        var dropzone = document.getElementById("gen-dropzone");
+        var fileInp = document.getElementById("gen-file-input");
+
+        dropzone.addEventListener("click", function () { fileInp.click(); });
+        fileInp.addEventListener("change", function (e) {
+          if (e.target.files && e.target.files[0]) handleClassFileUpload(e.target.files[0]);
+        });
+        dropzone.addEventListener("dragover", function (e) { e.preventDefault(); dropzone.classList.add("drag"); });
+        dropzone.addEventListener("dragleave", function () { dropzone.classList.remove("drag"); });
+        dropzone.addEventListener("drop", function (e) {
+          e.preventDefault();
+          dropzone.classList.remove("drag");
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleClassFileUpload(e.dataTransfer.files[0]);
+          }
+        });
+
+        // Estructurar vista previa
+        document.getElementById("btn-gen-structure").addEventListener("click", function () {
+          var raw = document.getElementById("gen-raw-text").value;
+          var fmt = document.getElementById("gen-format").value;
+          var pairs = extractPairsFromRawContent(raw);
+
+          if (pairs.length === 0) {
+            showToast("No se pudieron detectar preguntas o conceptos. Usa formato numerado (1. ¿Pregunta? Respuesta) o 'Concepto: definición'.", "alert-error");
+            return;
+          }
+
+          state.draftQuestions = buildStructuredQuestions(pairs, fmt);
+          renderDraftPreviewList();
+          showToast("Se estructuraron " + state.draftQuestions.length + " reactivos en modo '" + fmt + "'. Revísalos y pulsa Publicar.", "alert-success");
+        });
+
+        document.getElementById("btn-gen-clear").addEventListener("click", function () {
+          document.getElementById("gen-title").value = "";
+          document.getElementById("gen-raw-text").value = "";
+          state.draftQuestions = [];
+          renderDraftPreviewList();
+          hideToast();
+        });
+
+        // Publicar evaluación para los estudiantes
+        document.getElementById("btn-gen-publish").addEventListener("click", function () {
+          var title = document.getElementById("gen-title").value.trim();
+          var subject = document.getElementById("gen-subject").value;
+          var format = document.getElementById("gen-format").value;
+
+          if (!title) {
+            showToast("Escribe un título para la evaluación antes de publicarla.", "alert-error");
+            return;
+          }
+          if (state.draftQuestions.length === 0) {
+            showToast("Primero estructura las preguntas en la vista previa.", "alert-error");
+            return;
+          }
+
+          var t = state.session.user;
+          var newEval = {
+            id: "EVAL-" + Date.now(),
+            title: title,
+            subject: subject,
+            teacherEmail: t.email,
+            teacherName: t.fullName,
+            questionType: format,
+            questions: state.draftQuestions.slice(),
+            createdAt: nowFormatted(),
+            active: true
+          };
+
+          state.evaluations.unshift(newEval);
+          saveCollection(STORAGE_KEYS.EVALUATIONS, state.evaluations);
+          updateTeacherCounters();
+
+          document.getElementById("gen-title").value = "";
+          document.getElementById("gen-raw-text").value = "";
+          state.draftQuestions = [];
+          renderDraftPreviewList();
+
+          showToast("¡Evaluación \"" + title + "\" publicada! Ya está disponible para todos los estudiantes.", "alert-success");
+          switchTeacherPanel("evals");
+        });
+
+        // Filtros y exportación de resultados docentes
+        document.getElementById("res-search").addEventListener("input", renderTeacherResultsTable);
+        document.getElementById("res-filter-subject").addEventListener("change", renderTeacherResultsTable);
+        document.getElementById("res-filter-eval").addEventListener("change", renderTeacherResultsTable);
+        document.getElementById("btn-export-csv").addEventListener("click", exportResultsToCSV);
+
+        document.getElementById("btn-export-subs-json").addEventListener("click", function () {
+          var blob = new Blob([JSON.stringify(state.submissions, null, 2)], { type: "application/json;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "JGM_Evaluation_Entregas_" + new Date().toISOString().slice(0, 10) + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        // Respaldo y restauración completa del sistema
+        document.getElementById("btn-sys-backup-json").addEventListener("click", function () {
+          var fullDump = {
+            system: "JGM Evaluation",
+            exportedAt: nowFormatted(),
+            jgm_teachers: state.teachers,
+            jgm_students: state.students,
+            jgm_evaluations: state.evaluations,
+            jgm_submissions: state.submissions
+          };
+          var blob = new Blob([JSON.stringify(fullDump, null, 2)], { type: "application/json;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "JGM_Evaluation_Respaldo_Total_" + new Date().toISOString().slice(0, 10) + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        document.getElementById("btn-sys-restore-json").addEventListener("click", function () {
+          document.getElementById("sys-restore-input").click();
+        });
+
+        document.getElementById("sys-restore-input").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (evt) {
+            try {
+              var data = JSON.parse(String(evt.target.result));
+              if (Array.isArray(data.jgm_teachers)) state.teachers = data.jgm_teachers;
+              if (Array.isArray(data.jgm_students)) state.students = data.jgm_students;
+              if (Array.isArray(data.jgm_evaluations)) state.evaluations = data.jgm_evaluations;
+              if (Array.isArray(data.jgm_submissions)) state.submissions = data.jgm_submissions;
+
+              saveCollection(STORAGE_KEYS.TEACHERS, state.teachers);
+              saveCollection(STORAGE_KEYS.STUDENTS, state.students);
+              saveCollection(STORAGE_KEYS.EVALUATIONS, state.evaluations);
+              saveCollection(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+
+              updateTeacherCounters();
+              switchTeacherPanel("results");
+              showToast("Respaldo completo del sistema restaurado correctamente.", "alert-success");
+            } catch (err) {
+              showToast("El archivo seleccionado no es un respaldo JSON válido de JGM Evaluation.", "alert-error");
+            }
+          };
+          reader.readAsText(file, "UTF-8");
+          e.target.value = "";
+        });
+
+        document.getElementById("btn-close-audit").addEventListener("click", function () {
+          document.getElementById("audit-modal").classList.remove("open");
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
